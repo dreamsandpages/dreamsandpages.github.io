@@ -95,6 +95,13 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
     }
 
     .card h3 {
@@ -132,6 +139,89 @@
       background-color: #9356da;
     }
 
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(17, 17, 17, 0.72);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background-color: #ffffff;
+      color: #1a1a1a;
+      border: 2px solid #d4af37;
+      border-radius: 12px;
+      max-width: 440px;
+      width: 100%;
+      padding: 22px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: #f3eff8;
+      color: #1a1a1a;
+      border: 1px solid #d4af37;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .modal-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      border: 1px solid #e6dec8;
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+      color: #1a1a1a;
+    }
+
+    .modal-desc {
+      color: #3d3842;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    .modal-price {
+      color: #6b449c;
+      font-weight: bold;
+      font-size: 1.05rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .modal-order-btn {
+      display: block;
+      text-align: center;
+      background-color: #7b42bc;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 11px 16px;
+      border-radius: 6px;
+      font-weight: bold;
+    }
+
+    .modal-order-btn:hover {
+      background-color: #9356da;
+    }
+
     footer {
       text-align: center;
       padding: 24px 20px;
@@ -157,9 +247,13 @@
   </header>
 
   <main>
-    <h2>Personalised Items</h2>
+    <h2>Customized Items</h2>
     <div class="grid">
-      <div class="card">
+      <div class="card"
+           data-title="Katinko with case"
+           data-price="₱150"
+           data-desc="Personalized name print—sakto para sa singsing, hikaw, o maliliit na alahas at pang-regalo."
+           data-img="">
         <div>
           <h3>Katinko with case</h3>
           <p>Personalized name print—sakto para sa singsing, hikaw, o maliliit na alahas at pang-regalo.</p>
@@ -170,7 +264,11 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card"
+           data-title="Wristlet Wallet"
+           data-price="₱150"
+           data-desc="May strap at custom name print—praktikal gamitin araw-araw o gawing souvenir."
+           data-img="">
         <div>
           <h3>Wristlet Wallet</h3>
           <p>May strap at custom name print—praktikal gamitin araw-araw o gawing souvenir.</p>
@@ -181,7 +279,11 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card"
+           data-title="Compact Mirror"
+           data-price="₱150"
+           data-desc="Pocket-friendly customized mirror na swak sa bag at pang-giveaway sa mga okasyon."
+           data-img="">
         <div>
           <h3>Compact Mirror</h3>
           <p>Pocket-friendly customized mirror na swak sa bag at pang-giveaway sa mga okasyon.</p>
@@ -192,7 +294,11 @@
         </div>
       </div>
 
-      <div class="card">
+      <div class="card"
+           data-title="Personalized Case"
+           data-price="₱150"
+           data-desc="Custom name/text design sa iba't ibang kulay—ideal para sa giveaways, events, at gifts."
+           data-img="">
         <div>
           <h3>Personalized Case</h3>
           <p>Custom name/text design sa iba't ibang kulay—ideal para sa giveaways, events, at gifts.</p>
@@ -208,5 +314,64 @@
   <footer>
     <span>Dreams and Pag3s &bull; Custom Prints. Timeless Souvenirs.</span>
   </footer>
+
+  <div class="modal-backdrop" id="productModal" aria-hidden="true">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="closeModal">✕</button>
+      <img src="" alt="" class="modal-img" id="modalImg">
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <p class="modal-desc" id="modalDesc"></p>
+      <span class="modal-price" id="modalPrice"></span>
+      <a href="https://www.facebook.com/profile.php?id=61558467698665" target="_blank" class="modal-order-btn" id="modalOrderBtn">Order now</a>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("productModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalPrice = document.getElementById("modalPrice");
+    const closeModal = document.getElementById("closeModal");
+
+    document.querySelectorAll(".card").forEach((card) => {
+      card.addEventListener("click", (event) => {
+        if (event.target.closest("a")) return;
+
+        const title = card.dataset.title || card.querySelector("h3")?.textContent || "";
+        const price = card.dataset.price || card.querySelector(".price")?.textContent || "";
+        const desc = card.dataset.desc || card.querySelector("p")?.textContent || "";
+        const img = card.dataset.img || "";
+
+        modalTitle.textContent = title;
+        modalPrice.textContent = price;
+        modalDesc.textContent = desc;
+
+        if (img) {
+          modalImg.src = img;
+          modalImg.alt = title;
+          modalImg.style.display = "block";
+        } else {
+          modalImg.style.display = "none";
+        }
+
+        modal.classList.add("show");
+        modal.setAttribute("aria-hidden", "false");
+      });
+    });
+
+    closeModal.addEventListener("click", () => {
+      modal.classList.remove("show");
+      modal.setAttribute("aria-hidden", "true");
+    });
+
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) {
+        modal.classList.remove("show");
+        modal.setAttribute("aria-hidden", "true");
+      }
+    });
+  </script>
 </body>
 </html>
+```[cite: 1, 2, 5, 6]
