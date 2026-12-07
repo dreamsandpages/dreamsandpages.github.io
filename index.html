@@ -3,20 +3,216 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dreams and Pages</title>
+  <title>Dreams and Pag3s — Custom Prints. Timeless Souvenirs.</title>
   <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       font-family: Arial, sans-serif;
-      max-width: 720px;
-      margin: 60px auto;
-      padding: 0 20px;
+      background-color: #111111;
+      color: #f5f2eb;
       line-height: 1.6;
-      color: #222;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1b1812 0%, #0d0d0d 100%);
+      border-bottom: 1px solid #5e4b24;
+      padding: 24px 20px 32px;
+      text-align: center;
+    }
+
+    .banner-wrap {
+      max-width: 980px;
+      margin: 0 auto 20px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #5e4b24;
+    }
+
+    .banner-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .btn {
+      display: inline-block;
+      background-color: #d4af37;
+      color: #111111;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 12px 24px;
+      border-radius: 6px;
+    }
+
+    .btn:hover {
+      background-color: #e7c65a;
+    }
+
+    main {
+      max-width: 980px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    h2 {
+      color: #f3d28b;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 20px;
+      margin-bottom: 48px;
+    }
+
+    .card {
+      background-color: #1b1b1b;
+      border: 1px solid #332c1d;
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card h3 {
+      color: #ffffff;
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+
+    .card p {
+      color: #cfcac0;
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .price {
+      color: #f3d28b;
+      font-weight: bold;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .card a {
+      text-align: center;
+      background-color: #262219;
+      color: #f3d28b;
+      border: 1px solid #8a6d2b;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    .card a:hover {
+      background-color: #d4af37;
+      color: #111111;
+    }
+
+    .steps {
+      background-color: #181818;
+      border: 1px solid #2e291e;
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 40px;
+    }
+
+    .steps ol {
+      padding-left: 20px;
+      color: #e6e2d8;
+    }
+
+    .steps li {
+      margin-bottom: 8px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 20px;
+      border-top: 1px solid #2a261d;
+      color: #a8a296;
+      font-size: 0.9rem;
     }
   </style>
 </head>
 <body>
-  <h1>Welcome to Dreams and Pages</h1>
-  <p>Ang una kong website gamit ang HTML at CSS sa GitHub Pages.</p>
+  <header>
+    <div class="banner-wrap">
+      <img src="banner.jpg" alt="Dreams and Pag3s — Custom Prints. Timeless Souvenirs.">
+    </div>
+    <!-- Palitan ang # ng aktuwal na link ng FB Page ng ate mo -->
+    <a class="btn" href="#" target="_blank">Order via Facebook Page</a>
+  </header>
+
+  <main>
+    <h2>Featured Customized Items</h2>
+    <div class="grid">
+      <div class="card">
+        <div>
+          <h3>Round Jewelry Case</h3>
+          <p>Personalized name print—sakto para sa singsing, hikaw, o maliliit na alahas at pang-regalo.</p>
+        </div>
+        <div>
+          <span class="price">₱[Presyo]</span>
+          <a href="#" target="_blank">Inquire on Messenger</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Wristlet Wallet</h3>
+          <p>May strap at custom name print—praktikal gamitin araw-araw o gawing souvenir.</p>
+        </div>
+        <div>
+          <span class="price">₱[Presyo]</span>
+          <a href="#" target="_blank">Inquire on Messenger</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Compact Mirror</h3>
+          <p>Pocket-friendly customized mirror na swak sa bag at pang-giveaway sa mga okasyon.</p>
+        </div>
+        <div>
+          <span class="price">₱[Presyo]</span>
+          <a href="#" target="_blank">Inquire on Messenger</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <h3>Personalized Case</h3>
+          <p>Custom name/text design sa iba't ibang kulay—ideal para sa giveaways, events, at gifts.</p>
+        </div>
+        <div>
+          <span class="price">₱[Presyo]</span>
+          <a href="#" target="_blank">Inquire on Messenger</a>
+        </div>
+      </div>
+    </div>
+
+    <section class="steps">
+      <h2>Paano Mag-Order</h2>
+      <ol>
+        <li>Piliin ang item at custom name o design na gusto mo.</li>
+        <li>I-click ang <strong>Order via Facebook Page</strong> o <strong>Inquire on Messenger</strong>.</li>
+        <li>Kumpirmahin ang presyo, customized details, bayad, at delivery/pickup sa chat.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <p>Dreams and Pag3s &bull; Custom Prints. Timeless Souvenirs.</p>
+  </footer>
 </body>
 </html>
