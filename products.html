@@ -364,4 +364,59 @@
       modalImg.alt = title;
       modalImg.style.display = "block";
       modalThumbs.querySelectorAll(".modal-thumb").forEach((el) => el.classList.remove("active"));
-      if (thumbEl) thumbEl.classList.add("
+      if (thumbEl) thumbEl.classList.add("active");
+    }
+
+    document.querySelectorAll(".card").forEach((card) => {
+      card.addEventListener("click", (event) => {
+        if (event.target.closest("a")) return;
+
+        const title = card.dataset.title || card.querySelector("h3")?.textContent || "";
+        const price = card.dataset.price || card.querySelector(".price")?.textContent || "";
+        const desc = card.dataset.desc || card.querySelector("p")?.textContent || "";
+        const rawImgs = (card.dataset.img || "")
+          .split(",")
+          .map((item) => item.trim())
+          .filter(Boolean);
+
+        modalTitle.textContent = title;
+        modalPrice.textContent = price;
+        modalDesc.textContent = desc;
+        modalThumbs.innerHTML = "";
+
+        if (rawImgs.length > 0) {
+          rawImgs.forEach((imgSrc, index) => {
+            const thumb = document.createElement("img");
+            thumb.src = imgSrc;
+            thumb.alt = `${title} photo ${index + 1}`;
+            thumb.className = "modal-thumb";
+            thumb.addEventListener("click", () => setActiveImage(imgSrc, title, thumb));
+            modalThumbs.appendChild(thumb);
+          });
+
+          setActiveImage(rawImgs[0], title, modalThumbs.firstElementChild);
+          modalThumbs.style.display = rawImgs.length > 1 ? "flex" : "none";
+        } else {
+          modalImg.style.display = "none";
+          modalThumbs.style.display = "none";
+        }
+
+        modal.classList.add("show");
+        modal.setAttribute("aria-hidden", "false");
+      });
+    });
+
+    closeModal.addEventListener("click", () => {
+      modal.classList.remove("show");
+      modal.setAttribute("aria-hidden", "true");
+    });
+
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) {
+        modal.classList.remove("show");
+        modal.setAttribute("aria-hidden", "true");
+      }
+    });
+  </script>
+</body>
+</html>
