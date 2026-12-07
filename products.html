@@ -183,8 +183,31 @@
       height: 220px;
       object-fit: cover;
       border-radius: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       border: 1px solid #e6dec8;
+    }
+
+    .modal-thumbs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .modal-thumb {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      opacity: 0.75;
+    }
+
+    .modal-thumb.active,
+    .modal-thumb:hover {
+      border-color: #7b42bc;
+      opacity: 1;
     }
 
     .modal-title {
@@ -252,11 +275,11 @@
       <div class="card"
            data-title="Katinko with case"
            data-price="₱150"
-           data-desc="Personalized name print—sakto para sa singsing, hikaw, o maliliit na alahas at pang-regalo."
-           data-img="katingkocase1.jpg, katinkocase2.jpg, katinkocase3.jpg, katinkocase4.jpg">
+           data-desc="Personalized name print—pocket-friendly at swak gawing regalo o souvenir."
+           data-img="katinkocase1.jpg, katinkocase2.jpg, katinkocase3.jpg, katinkocase4.jpg">
         <div>
           <h3>Katinko with case</h3>
-          <p>Personalized name print—sakto para sa singsing, hikaw, o maliliit na alahas at pang-regalo.</p>
+          <p>Personalized name print—pocket-friendly at swak gawing regalo o souvenir.</p>
         </div>
         <div>
           <span class="price">₱150</span>
@@ -319,6 +342,7 @@
     <div class="modal-box">
       <button type="button" class="modal-close" id="closeModal">✕</button>
       <img src="" alt="" class="modal-img" id="modalImg">
+      <div class="modal-thumbs" id="modalThumbs"></div>
       <h3 class="modal-title" id="modalTitle"></h3>
       <p class="modal-desc" id="modalDesc"></p>
       <span class="modal-price" id="modalPrice"></span>
@@ -329,48 +353,15 @@
   <script>
     const modal = document.getElementById("productModal");
     const modalImg = document.getElementById("modalImg");
+    const modalThumbs = document.getElementById("modalThumbs");
     const modalTitle = document.getElementById("modalTitle");
     const modalDesc = document.getElementById("modalDesc");
     const modalPrice = document.getElementById("modalPrice");
     const closeModal = document.getElementById("closeModal");
 
-    document.querySelectorAll(".card").forEach((card) => {
-      card.addEventListener("click", (event) => {
-        if (event.target.closest("a")) return;
-
-        const title = card.dataset.title || card.querySelector("h3")?.textContent || "";
-        const price = card.dataset.price || card.querySelector(".price")?.textContent || "";
-        const desc = card.dataset.desc || card.querySelector("p")?.textContent || "";
-        const img = card.dataset.img || "";
-
-        modalTitle.textContent = title;
-        modalPrice.textContent = price;
-        modalDesc.textContent = desc;
-
-        if (img) {
-          modalImg.src = img;
-          modalImg.alt = title;
-          modalImg.style.display = "block";
-        } else {
-          modalImg.style.display = "none";
-        }
-
-        modal.classList.add("show");
-        modal.setAttribute("aria-hidden", "false");
-      });
-    });
-
-    closeModal.addEventListener("click", () => {
-      modal.classList.remove("show");
-      modal.setAttribute("aria-hidden", "true");
-    });
-
-    modal.addEventListener("click", (event) => {
-      if (event.target === modal) {
-        modal.classList.remove("show");
-        modal.setAttribute("aria-hidden", "true");
-      }
-    });
-  </script>
-</body>
-</html>
+    function setActiveImage(src, title, thumbEl) {
+      modalImg.src = src;
+      modalImg.alt = title;
+      modalImg.style.display = "block";
+      modalThumbs.querySelectorAll(".modal-thumb").forEach((el) => el.classList.remove("active"));
+      if (thumbEl) thumbEl.classList.add("
