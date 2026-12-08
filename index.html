@@ -99,6 +99,55 @@
       padding: 0 20px;
     }
 
+    .home-search-box {
+      background-color: rgba(255, 255, 255, 0.94);
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 32px;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .home-search-form {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .home-search-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 11px 16px;
+      border-radius: 999px;
+      border: 1.5px solid #d4af37;
+      background-color: #ffffff;
+      color: #1a1a1a;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .home-search-input:focus {
+      border-color: #7b42bc;
+      box-shadow: 0 0 0 3px rgba(123, 66, 188, 0.2);
+    }
+
+    .home-search-btn {
+      background-color: #7b42bc;
+      color: #ffffff;
+      border: 1px solid #d4af37;
+      border-radius: 999px;
+      padding: 11px 20px;
+      font-weight: bold;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .home-search-btn:hover {
+      background-color: #9356da;
+    }
+
     h2 {
       color: #f3d28b;
       margin-bottom: 20px;
@@ -173,6 +222,18 @@
   </header>
 
   <main>
+    <section class="home-search-box" aria-label="Search products">
+      <form class="home-search-form" id="homeSearchForm">
+        <input
+          type="search"
+          id="homeSearchInput"
+          class="home-search-input"
+          placeholder="🔍 Maghanap ng item (hal. Katinko, Wallet, Mirror, Case)..."
+          aria-label="Maghanap ng produkto">
+        <button type="submit" class="home-search-btn">Hanapin</button>
+      </form>
+    </section>
+
     <section class="video-section" id="showcase-video">
       <h2>Product Showcase</h2>
       <video controls playsinline preload="metadata">
@@ -194,5 +255,22 @@
   <footer>
     <p>Dreams and Pag3s &bull; Custom Prints. Timeless Souvenirs.</p>
   </footer>
+
+  <script>
+    const homeSearchForm = document.getElementById("homeSearchForm");
+    const homeSearchInput = document.getElementById("homeSearchInput");
+
+    if (homeSearchForm && homeSearchInput) {
+      homeSearchForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const query = homeSearchInput.value.trim();
+        if (query) {
+          window.location.href = "products.html?search=" + encodeURIComponent(query);
+        } else {
+          window.location.href = "products.html";
+        }
+      });
+    }
+  </script>
 </body>
 </html>
