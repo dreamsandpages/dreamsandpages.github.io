@@ -272,4 +272,90 @@
     <div class="banner-wrap">
       <img src="bannerFinal.jpg" alt="Dreams and Pag3s — Custom Prints. Timeless Souvenirs.">
     </div>
-    <a class="btn" href="
+    <a class="btn" href="https://www.facebook.com/profile.php?id=61558467698665" target="_blank">Order via Facebook Page</a>
+
+    <nav class="shortcut-nav" aria-label="Quick shortcuts">
+      <a class="shortcut-link" href="products.html">🛍️ List of Products</a>
+      <a class="shortcut-link" href="#how-to-order">📋 How to Order</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="home-search-box" aria-label="Search products">
+      <form class="home-search-form" id="homeSearchForm">
+        <input
+          type="search"
+          id="homeSearchInput"
+          class="home-search-input"
+          placeholder="🔍 Maghanap ng item (hal. Katinko, Wallet, Mirror, Case)..."
+          aria-label="Maghanap ng produkto">
+        <button type="submit" class="home-search-btn">Hanapin</button>
+      </form>
+    </section>
+
+    <section class="categories-box" aria-label="Categories">
+      <div class="categories-title">Categories</div>
+      <div class="categories-grid">
+        <a class="cat-card" href="products.html">
+          <span class="cat-thumb">✨</span>
+          <span>All Items</span>
+        </a>
+        <a class="cat-card" href="products.html?category=jewelry">
+          <span class="cat-thumb">💍</span>
+          <span>Jewelry Case</span>
+        </a>
+        <a class="cat-card" href="products.html?category=wallets">
+          <span class="cat-thumb">👛</span>
+          <span>Wallets &amp; Cases</span>
+        </a>
+        <a class="cat-card" href="products.html?category=mirrors">
+          <span class="cat-thumb">🪞</span>
+          <span>Compact Mirror</span>
+        </a>
+        <a class="cat-card" href="products.html?category=souvenirs">
+          <span class="cat-thumb">🎁</span>
+          <span>Souvenirs &amp; Gifts</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="video-section" id="showcase-video">
+      <h2>Product Showcase</h2>
+      <video controls playsinline preload="metadata">
+        <source src="AQN32xYR1RHJvP_DOdi3jdkHsvkMwU0scrtv0tgT8VymnbjIq6_EwBY7nXYyrTVidN9Xp_KWFRnLlbjOGBRM4394Ip1eYZUxWAaQnxGpx0JQfQ (1).mp4" type="video/mp4">
+        Hindi sinusuportahan ng browser mo ang video playback.
+      </video>
+    </section>
+
+    <section class="steps" id="how-to-order">
+      <h2>Paano Mag-Order</h2>
+      <ol>
+        <li>Piliin ang item at custom name o design na gusto mo.</li>
+        <li>I-click ang <strong>Order via Facebook Page</strong> o <strong>Order now</strong>.</li>
+        <li>Kumpirmahin ang presyo, customized details, bayad, at delivery/pickup sa chat.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    <p>Dreams and Pag3s &bull; Custom Prints. Timeless Souvenirs.</p>
+  </footer>
+
+  <script>
+    const homeSearchForm = document.getElementById("homeSearchForm");
+    const homeSearchInput = document.getElementById("homeSearchInput");
+
+    if (homeSearchForm && homeSearchInput) {
+      homeSearchForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const query = homeSearchInput.value.trim();
+        if (query) {
+          window.location.href = "products.html?search=" + encodeURIComponent(query);
+        } else {
+          window.location.href = "products.html";
+        }
+      });
+    }
+  </script>
+</body>
+</html>
