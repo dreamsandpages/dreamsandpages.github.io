@@ -104,7 +104,7 @@
       border: 1px solid #d4af37;
       border-radius: 10px;
       padding: 18px 20px;
-      margin-bottom: 32px;
+      margin-bottom: 28px;
       max-width: 680px;
       margin-left: auto;
       margin-right: auto;
@@ -146,6 +146,65 @@
 
     .home-search-btn:hover {
       background-color: #9356da;
+    }
+
+    .categories-box {
+      background-color: rgba(255, 255, 255, 0.94);
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 36px;
+    }
+
+    .categories-title {
+      color: #6b449c;
+      font-size: 0.95rem;
+      font-weight: bold;
+      letter-spacing: 0.6px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+    }
+
+    .cat-card {
+      background-color: #ffffff;
+      border: 1px solid #e6d5a3;
+      border-radius: 8px;
+      padding: 14px 10px;
+      text-decoration: none;
+      color: #2c2730;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: bold;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cat-card:hover {
+      border-color: #7b42bc;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(123, 66, 188, 0.14);
+      color: #5b2d91;
+    }
+
+    .cat-thumb {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background-color: #faf5ff;
+      border: 1px solid #ead8a6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
     }
 
     h2 {
@@ -213,64 +272,4 @@
     <div class="banner-wrap">
       <img src="bannerFinal.jpg" alt="Dreams and Pag3s — Custom Prints. Timeless Souvenirs.">
     </div>
-    <a class="btn" href="https://www.facebook.com/profile.php?id=61558467698665" target="_blank">Order via Facebook Page</a>
-
-    <nav class="shortcut-nav" aria-label="Quick shortcuts">
-      <a class="shortcut-link" href="products.html">🛍️ List of Products</a>
-      <a class="shortcut-link" href="#how-to-order">📋 How to Order</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="home-search-box" aria-label="Search products">
-      <form class="home-search-form" id="homeSearchForm">
-        <input
-          type="search"
-          id="homeSearchInput"
-          class="home-search-input"
-          placeholder="🔍 Maghanap ng item (hal. Katinko, Wallet, Mirror, Case)..."
-          aria-label="Maghanap ng produkto">
-        <button type="submit" class="home-search-btn">Hanapin</button>
-      </form>
-    </section>
-
-    <section class="video-section" id="showcase-video">
-      <h2>Product Showcase</h2>
-      <video controls playsinline preload="metadata">
-        <source src="AQN32xYR1RHJvP_DOdi3jdkHsvkMwU0scrtv0tgT8VymnbjIq6_EwBY7nXYyrTVidN9Xp_KWFRnLlbjOGBRM4394Ip1eYZUxWAaQnxGpx0JQfQ (1).mp4" type="video/mp4">
-        Hindi sinusuportahan ng browser mo ang video playback.
-      </video>
-    </section>
-
-    <section class="steps" id="how-to-order">
-      <h2>Paano Mag-Order</h2>
-      <ol>
-        <li>Piliin ang item at custom name o design na gusto mo.</li>
-        <li>I-click ang <strong>Order via Facebook Page</strong> o <strong>Order now</strong>.</li>
-        <li>Kumpirmahin ang presyo, customized details, bayad, at delivery/pickup sa chat.</li>
-      </ol>
-    </section>
-  </main>
-
-  <footer>
-    <p>Dreams and Pag3s &bull; Custom Prints. Timeless Souvenirs.</p>
-  </footer>
-
-  <script>
-    const homeSearchForm = document.getElementById("homeSearchForm");
-    const homeSearchInput = document.getElementById("homeSearchInput");
-
-    if (homeSearchForm && homeSearchInput) {
-      homeSearchForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-        const query = homeSearchInput.value.trim();
-        if (query) {
-          window.location.href = "products.html?search=" + encodeURIComponent(query);
-        } else {
-          window.location.href = "products.html";
-        }
-      });
-    }
-  </script>
-</body>
-</html>
+    <a class="btn" href="
