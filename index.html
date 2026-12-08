@@ -210,34 +210,23 @@
       font-size: 1.45rem;
     }
 
+    .clean-video {
+      display: block;
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 9 / 16;
+      margin: 0 auto 40px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid #d4af37;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+      background-color: transparent;
+    }
+
     h2 {
       color: #f3d28b;
       margin-bottom: 20px;
       font-size: 1.5rem;
-    }
-
-    .video-section {
-      background-color: rgba(255, 255, 255, 0.94);
-      border: 1px solid #d4af37;
-      border-radius: 10px;
-      padding: 20px;
-      margin-bottom: 40px;
-      max-width: 680px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .video-section h2 {
-      color: #1a1a1a;
-      margin-bottom: 14px;
-    }
-
-    .video-section video {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 8px;
-      display: block;
-      background-color: #111111;
     }
 
     .steps {
@@ -328,13 +317,10 @@
       </div>
     </section>
 
-    <section class="video-section" id="showcase-video">
-      <h2>Product Showcase</h2>
-      <video controls playsinline preload="metadata">
-        <source src="AQN32xYR1RHJvP_DOdi3jdkHsvkMwU0scrtv0tgT8VymnbjIq6_EwBY7nXYyrTVidN9Xp_KWFRnLlbjOGBRM4394Ip1eYZUxWAaQnxGpx0JQfQ (1).mp4" type="video/mp4">
-        Hindi sinusuportahan ng browser mo ang video playback.
-      </video>
-    </section>
+    <video id="showcaseVideo" class="clean-video" autoplay loop muted playsinline preload="auto">
+      <source src="AQN32xYR1RHJvP_DOdi3jdkHsvkMwU0scrtv0tgT8VymnbjIq6_EwBY7nXYyrTVidN9Xp_KWFRnLlbjOGBRM4394Ip1eYZUxWAaQnxGpx0JQfQ (1).mp4" type="video/mp4">
+      Hindi sinusuportahan ng browser mo ang video playback.
+    </video>
 
     <section class="steps" id="how-to-order">
       <h2>Paano Mag-Order</h2>
@@ -353,6 +339,7 @@
   <script>
     const homeSearchForm = document.getElementById("homeSearchForm");
     const homeSearchInput = document.getElementById("homeSearchInput");
+    const showcaseVideo = document.getElementById("showcaseVideo");
 
     if (homeSearchForm && homeSearchInput) {
       homeSearchForm.addEventListener("submit", (event) => {
@@ -364,6 +351,11 @@
           window.location.href = "products.html";
         }
       });
+    }
+
+    if (showcaseVideo) {
+      showcaseVideo.muted = true;
+      showcaseVideo.play().catch(() => {});
     }
   </script>
 </body>
