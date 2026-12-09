@@ -474,4 +474,214 @@
           type="search"
           id="productSearch"
           class="search-input"
-          placeholder="🔍 Maghanap ng item (hal. Katinko
+          placeholder="🔍 Maghanap ng item (hal. Katinko, Wallet, Mirror)..."
+          aria-label="Maghanap ng produkto">
+      </div>
+
+      <div class="cat-pills" id="catPills">
+        <button type="button" class="cat-pill active" data-category="all">All Items</button>
+        <button type="button" class="cat-pill" data-category="jewelry">Jewelry Case</button>
+        <button type="button" class="cat-pill" data-category="wallets">Wallets &amp; Cases</button>
+        <button type="button" class="cat-pill" data-category="mirrors">Compact Mirror</button>
+        <button type="button" class="cat-pill" data-category="souvenirs">Souvenirs &amp; Gifts</button>
+      </div>
+    </section>
+
+    <p class="no-results" id="noResultsMsg">Walang nahanap na item. Subukan ang ibang keyword o piliin ang "All Items".</p>
+
+    <section class="products-grid" id="productsGrid" aria-label="Product List">
+      <!-- SAMPLE PRODUCT 1: KATINKO WITH CASE -->
+      <article
+        class="product-card"
+        data-category="wallets souvenirs"
+        data-images="katinko-case.jpg"
+        data-full-desc="• Katinko Ointment 10g with Customized Leatherette Case
+• Puwedeng magpalagay ng custom name o initials
+• May keychain hook para madaling isabit sa bag o susi
+• Available sa iba't ibang kulay — ideal pang-regalo o souvenir">
+        <div class="product-thumb card-clickable">
+          <span class="product-badge">Custom Print</span>
+          <img src="katinko-case.jpg" alt="Katinko with Case — Custom Name Print">
+          <span class="view-hint">View details</span>
+        </div>
+        <div class="product-body">
+          <h3 class="product-title card-clickable">Katinko with Case (Custom Name Print)</h3>
+          <p class="product-note">Puwedeng lagyan ng pangalan &bull; Pang-gift o souvenir</p>
+          <div class="product-footer">
+            <span class="product-price">₱85</span>
+            <a class="order-mini-btn" href="https://www.facebook.com/profile.php?id=61558467698665" target="_blank">Order now</a>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- POP-UP PRODUCT DETAILS MODAL -->
+  <div class="modal-backdrop" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Isara">&times;</button>
+      <div class="modal-content">
+        <div class="modal-gallery">
+          <img id="modalMainImg" class="modal-main-img" src="" alt="">
+          <div class="modal-thumbs" id="modalThumbs"></div>
+        </div>
+        <div class="modal-info">
+          <div>
+            <h2 class="modal-title" id="modalTitle"></h2>
+            <div class="modal-price" id="modalPrice"></div>
+          </div>
+          <div class="modal-desc" id="modalDesc"></div>
+          <a class="modal-order-btn" href="https://www.facebook.com/profile.php?id=61558467698665" target="_blank">Order via Facebook Page</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Dreams and Pag3s &bull; Custom Prints. Timeless Souvenirs.</p>
+  </footer>
+
+  <script>
+    const productSearch = document.getElementById("productSearch");
+    const catPills = document.querySelectorAll(".cat-pill");
+    const productCards = document.querySelectorAll(".product-card");
+    const noResultsMsg = document.getElementById("noResultsMsg");
+
+    let activeCategory = "all";
+
+    function applyFilters() {
+      const keyword = (productSearch ? productSearch.value : "").trim().toLowerCase();
+      let visibleCount = 0;
+
+      productCards.forEach((card) => {
+        const categories = (card.dataset.category || "all").toLowerCase().split(/\s+/);
+        const title = (card.querySelector(".product-title")?.textContent || "").toLowerCase();
+        const note = (card.querySelector(".product-note")?.textContent || "").toLowerCase();
+        const fullDesc = (card.dataset.fullDesc || "").toLowerCase();
+
+        const matchesCategory = activeCategory === "all" || categories.includes(activeCategory);
+        const matchesSearch = !keyword || title.includes(keyword) || note.includes(keyword) || fullDesc.includes(keyword);
+        const isVisible = matchesCategory && matchesSearch;
+
+        card.style.display = isVisible ? "flex" : "none";
+        if (isVisible) visibleCount++;
+      });
+
+      if (noResultsMsg) {
+        noResultsMsg.style.display = visibleCount === 0 ? "block" : "none";
+      }
+    }
+
+    function setActiveCategory(category) {
+      activeCategory = category || "all";
+      catPills.forEach((pill) => {
+        pill.classList.toggle("active", pill.dataset.category === activeCategory);
+      });
+      applyFilters();
+    }
+
+    catPills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        setActiveCategory(pill.dataset.category);
+      });
+    });
+
+    if (productSearch) {
+      productSearch.addEventListener("input", applyFilters);
+    }
+
+    // POP-UP MODAL LOGIC
+    const productModal = document.getElementById("productModal");
+    const modalCloseBtn = document.getElementById("modalCloseBtn");
+    const modalMainImg = document.getElementById("modalMainImg");
+    const modalThumbs = document.getElementById("modalThumbs");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalPrice = document.getElementById("modalPrice");
+    const modalDesc = document.getElementById("modalDesc");
+
+    function openProductModal(card) {
+      const title = card.querySelector(".product-title")?.textContent || "";
+      const price = card.querySelector(".product-price")?.textContent || "";
+      const fallbackImg = card.querySelector(".product-thumb img")?.getAttribute("src") || "";
+      const fullDesc = card.dataset.fullDesc || card.querySelector(".product-note")?.textContent || "";
+
+      const imageList = (card.dataset.images || fallbackImg)
+        .split(",")
+        .map((src) => src.trim())
+        .filter(Boolean);
+
+      modalTitle.textContent = title;
+      modalPrice.textContent = price;
+      modalDesc.textContent = fullDesc;
+
+      modalMainImg.src = imageList[0] || fallbackImg;
+      modalMainImg.alt = title;
+      modalThumbs.innerHTML = "";
+
+      if (imageList.length > 1) {
+        imageList.forEach((imgSrc, index) => {
+          const thumbBtn = document.createElement("button");
+          thumbBtn.type = "button";
+          thumbBtn.className = "modal-thumb-btn" + (index === 0 ? " active" : "");
+          thumbBtn.innerHTML = `<img src="${imgSrc}" alt="${title} preview ${index + 1}">`;
+
+          thumbBtn.addEventListener("click", () => {
+            modalMainImg.src = imgSrc;
+            modalThumbs.querySelectorAll(".modal-thumb-btn").forEach((b) => b.classList.remove("active"));
+            thumbBtn.classList.add("active");
+          });
+
+          modalThumbs.appendChild(thumbBtn);
+        });
+      }
+
+      productModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeProductModal() {
+      productModal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    productCards.forEach((card) => {
+      card.querySelectorAll(".card-clickable").forEach((el) => {
+        el.addEventListener("click", () => openProductModal(card));
+      });
+    });
+
+    if (modalCloseBtn) {
+      modalCloseBtn.addEventListener("click", closeProductModal);
+    }
+
+    if (productModal) {
+      productModal.addEventListener("click", (event) => {
+        if (event.target === productModal) {
+          closeProductModal();
+        }
+      });
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && productModal.classList.contains("open")) {
+        closeProductModal();
+      }
+    });
+
+    // Basahin ang ?category= at ?search= galing sa index.html
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialSearch = urlParams.get("search");
+    const initialCategory = urlParams.get("category");
+
+    if (initialSearch && productSearch) {
+      productSearch.value = initialSearch;
+    }
+
+    if (initialCategory) {
+      setActiveCategory(initialCategory);
+    } else {
+      applyFilters();
+    }
+  </script>
+</body>
+</html>
