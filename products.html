@@ -164,6 +164,10 @@
       box-shadow: 0 8px 20px rgba(123, 66, 188, 0.22);
     }
 
+    .card-clickable {
+      cursor: pointer;
+    }
+
     .product-thumb {
       position: relative;
       width: 100%;
@@ -190,6 +194,19 @@
       font-weight: bold;
       padding: 2px 8px;
       border-radius: 4px;
+    }
+
+    .view-hint {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background-color: rgba(28, 25, 19, 0.78);
+      color: #f3d28b;
+      border: 1px solid #d4af37;
+      font-size: 0.7rem;
+      font-weight: bold;
+      padding: 2px 8px;
+      border-radius: 999px;
     }
 
     .product-body {
@@ -261,6 +278,158 @@
       margin-bottom: 32px;
     }
 
+    /* POP-UP MODAL STYLES */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background-color: rgba(18, 12, 26, 0.75);
+      backdrop-filter: blur(4px);
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      position: relative;
+      background-color: #ffffff;
+      border: 2px solid #d4af37;
+      border-radius: 14px;
+      max-width: 760px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+      color: #1a1a1a;
+      margin: auto;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 10;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: #1c1913;
+      color: #f3d28b;
+      border: 1px solid #d4af37;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      background-color: #7b42bc;
+      color: #ffffff;
+    }
+
+    .modal-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      padding: 22px;
+    }
+
+    .modal-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .modal-main-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid #e6d5a3;
+      background-color: #faf5ff;
+    }
+
+    .modal-thumbs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .modal-thumb-btn {
+      width: 56px;
+      height: 56px;
+      padding: 0;
+      border-radius: 6px;
+      border: 2px solid transparent;
+      overflow: hidden;
+      cursor: pointer;
+      background-color: #faf5ff;
+    }
+
+    .modal-thumb-btn.active {
+      border-color: #7b42bc;
+    }
+
+    .modal-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .modal-title {
+      color: #2c2730;
+      font-size: 1.3rem;
+      font-weight: bold;
+      line-height: 1.3;
+      padding-right: 28px;
+    }
+
+    .modal-price {
+      color: #7b42bc;
+      font-size: 1.4rem;
+      font-weight: bold;
+      margin-top: 4px;
+    }
+
+    .modal-desc {
+      color: #3d3645;
+      font-size: 0.94rem;
+      line-height: 1.6;
+      white-space: pre-line;
+      background-color: #faf5ff;
+      border: 1px solid #ead8a6;
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .modal-order-btn {
+      display: block;
+      text-align: center;
+      background-color: #7b42bc;
+      color: #ffffff;
+      border: 1px solid #d4af37;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .modal-order-btn:hover {
+      background-color: #9356da;
+    }
+
     footer {
       text-align: center;
       padding: 24px 20px;
@@ -269,7 +438,7 @@
       font-size: 0.9rem;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 680px) {
       .banner-wrap img {
         max-height: 150px;
       }
@@ -277,6 +446,11 @@
       .products-grid {
         grid-template-columns: repeat(2, 1fr);
         gap: 10px;
+      }
+
+      .modal-content {
+        grid-template-columns: 1fr;
+        padding: 16px;
       }
     }
   </style>
@@ -300,80 +474,4 @@
           type="search"
           id="productSearch"
           class="search-input"
-          placeholder="🔍 Maghanap ng item (hal. Katinko, Wallet, Mirror)..."
-          aria-label="Maghanap ng produkto">
-      </div>
-
-      <div class="cat-pills" id="catPills">
-        <button type="button" class="cat-pill active" data-category="all">All Items</button>
-        <button type="button" class="cat-pill" data-category="jewelry">Jewelry Case</button>
-        <button type="button" class="cat-pill" data-category="wallets">Wallets &amp; Cases</button>
-        <button type="button" class="cat-pill" data-category="mirrors">Compact Mirror</button>
-        <button type="button" class="cat-pill" data-category="souvenirs">Souvenirs &amp; Gifts</button>
-      </div>
-    </section>
-
-    <p class="no-results" id="noResultsMsg">Walang nahanap na item. Subukan ang ibang keyword o piliin ang "All Items".</p>
-
-    <section class="products-grid" id="productsGrid" aria-label="Product List">
-      <!-- SAMPLE PRODUCT 1: KATINKO WITH CASE -->
-      <article class="product-card" data-category="wallets souvenirs">
-        <div class="product-thumb">
-          <span class="product-badge">Custom Print</span>
-          <img src="katinkocase1.jpg" alt="Katinko with Case — Custom Name Print">
-        </div>
-        <div class="product-body">
-          <h3 class="product-title">Katinko with Case (Custom Name Print)</h3>
-          <p class="product-note">Puwedeng lagyan ng pangalan &bull; Pang-gift o souvenir</p>
-          <div class="product-footer">
-            <span class="product-price">₱85</span>
-            <a class="order-mini-btn" href="https://www.facebook.com/profile.php?id=61558467698665" target="_blank">Order now</a>
-          </div>
-        </div>
-      </article>
-    </section>
-  </main>
-
-  <footer>
-    <p>Dreams and Pag3s &bull; Custom Prints. Timeless Souvenirs.</p>
-  </footer>
-
-  <script>
-    const productSearch = document.getElementById("productSearch");
-    const catPills = document.querySelectorAll(".cat-pill");
-    const productCards = document.querySelectorAll(".product-card");
-    const noResultsMsg = document.getElementById("noResultsMsg");
-
-    let activeCategory = "all";
-
-    function applyFilters() {
-      const keyword = (productSearch ? productSearch.value : "").trim().toLowerCase();
-      let visibleCount = 0;
-
-      productCards.forEach((card) => {
-        const categories = (card.dataset.category || "all").toLowerCase().split(/\s+/);
-        const title = (card.querySelector(".product-title")?.textContent || "").toLowerCase();
-        const note = (card.querySelector(".product-note")?.textContent || "").toLowerCase();
-
-        const matchesCategory = activeCategory === "all" || categories.includes(activeCategory);
-        const matchesSearch = !keyword || title.includes(keyword) || note.includes(keyword);
-        const isVisible = matchesCategory && matchesSearch;
-
-        card.style.display = isVisible ? "flex" : "none";
-        if (isVisible) visibleCount++;
-      });
-
-      if (noResultsMsg) {
-        noResultsMsg.style.display = visibleCount === 0 ? "block" : "none";
-      }
-    }
-
-    function setActiveCategory(category) {
-      activeCategory = category || "all";
-      catPills.forEach((pill) => {
-        pill.classList.toggle("active", pill.dataset.category === activeCategory);
-      });
-      applyFilters();
-    }
-
-    catPills.forEach((
+          placeholder="🔍 Maghanap ng item (hal. Katinko
