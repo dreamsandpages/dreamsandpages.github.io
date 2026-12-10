@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dreams and Pag3s — Custom Prints. Timeless Souvenirs.</title>
+  <title>List of Products — Dreams and Pag3s</title>
   <style>
     * {
       box-sizing: border-box;
@@ -22,23 +22,20 @@
       background-position: center;
       background-attachment: fixed;
       color: #f5f2eb;
-      line-height: 1.6;
+      line-height: 1.5;
     }
 
     header {
       background: transparent;
       border-bottom: 1px solid rgba(255, 255, 255, 0.35);
-      padding: 16px 20px 28px;
+      padding: 16px 20px 24px;
       text-align: center;
     }
 
     .banner-wrap {
-      position: sticky;
-      top: 12px;
-      z-index: 50;
       max-width: 1280px;
       width: 100%;
-      margin: 0 auto 20px;
+      margin: 0 auto 16px;
       border-radius: 12px;
       border: 1px solid #d4af37;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
@@ -46,38 +43,21 @@
 
     .banner-wrap img {
       width: 100%;
-      max-height: 240px;
+      max-height: 220px;
       object-fit: cover;
       display: block;
       border-radius: 12px;
     }
 
-    .btn {
-      display: inline-block;
-      background-color: #7b42bc;
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: bold;
-      padding: 12px 24px;
-      border-radius: 6px;
-      border: 1px solid #d4af37;
-    }
-
-    .btn:hover {
-      background-color: #9356da;
-      color: #ffffff;
-    }
-
-    .shortcut-nav {
+    .top-nav {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 12px;
-      margin: 18px auto 0;
-      max-width: 980px;
+      margin-top: 12px;
     }
 
-    .shortcut-link {
+    .nav-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -85,44 +65,40 @@
       color: #f3d28b;
       border: 1px solid #8a6d2b;
       text-decoration: none;
-      padding: 10px 16px;
+      padding: 9px 16px;
       border-radius: 999px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: bold;
     }
 
-    .shortcut-link:hover {
+    .nav-pill:hover {
       background-color: #d4af37;
       color: #111111;
     }
 
     main {
-      max-width: 980px;
-      margin: 40px auto;
+      max-width: 1080px;
+      margin: 32px auto;
       padding: 0 20px;
     }
 
-    .home-search-box {
+    .filter-panel {
       background-color: rgba(255, 255, 255, 0.94);
       border: 1px solid #d4af37;
       border-radius: 10px;
       padding: 18px 20px;
       margin-bottom: 24px;
-      max-width: 680px;
-      margin-left: auto;
-      margin-right: auto;
     }
 
-    .home-search-form {
+    .search-row {
       display: flex;
       gap: 10px;
-      flex-wrap: wrap;
+      margin-bottom: 14px;
     }
 
-    .home-search-input {
+    .search-input {
       flex: 1;
-      min-width: 200px;
-      padding: 11px 16px;
+      padding: 10px 16px;
       border-radius: 999px;
       border: 1.5px solid #d4af37;
       background-color: #ffffff;
@@ -131,260 +107,327 @@
       outline: none;
     }
 
-    .home-search-input:focus {
+    .search-input:focus {
       border-color: #7b42bc;
       box-shadow: 0 0 0 3px rgba(123, 66, 188, 0.2);
     }
 
-    .home-search-btn {
-      background-color: #7b42bc;
-      color: #ffffff;
+    .cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cat-pill {
+      background-color: #ffffff;
+      color: #2c2730;
       border: 1px solid #d4af37;
       border-radius: 999px;
-      padding: 11px 20px;
+      padding: 7px 14px;
+      font-size: 0.85rem;
       font-weight: bold;
-      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cat-pill:hover {
+      border-color: #7b42bc;
+      color: #5b2d91;
+    }
+
+    .cat-pill.active {
+      background-color: #7b42bc;
+      color: #ffffff;
+      border-color: #d4af37;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .product-card {
+      background-color: #ffffff;
+      border: 1px solid #d4af37;
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(123, 66, 188, 0.22);
+    }
+
+    .card-clickable {
       cursor: pointer;
     }
 
-    .home-search-btn:hover {
+    .product-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background-color: #faf5ff;
+      overflow: hidden;
+    }
+
+    .product-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background-color: #7b42bc;
+      color: #ffffff;
+      border: 1px solid #d4af37;
+      font-size: 0.72rem;
+      font-weight: bold;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .view-hint {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background-color: rgba(28, 25, 19, 0.78);
+      color: #f3d28b;
+      border: 1px solid #d4af37;
+      font-size: 0.7rem;
+      font-weight: bold;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .product-body {
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-title {
+      color: #1a1a1a;
+      font-size: 0.92rem;
+      font-weight: bold;
+      line-height: 1.35;
+      margin-bottom: 6px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .product-note {
+      color: #5a5263;
+      font-size: 0.78rem;
+      margin-bottom: 10px;
+    }
+
+    .product-footer {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #f0e6c8;
+    }
+
+    .product-price {
+      color: #7b42bc;
+      font-size: 1.05rem;
+      font-weight: bold;
+    }
+
+    .order-mini-btn {
+      background-color: #7b42bc;
+      color: #ffffff;
+      border: 1px solid #d4af37;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: bold;
+      padding: 6px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .order-mini-btn:hover {
       background-color: #9356da;
     }
 
-    .categories-box {
+    .no-results {
+      display: none;
       background-color: rgba(255, 255, 255, 0.94);
       border: 1px solid #d4af37;
       border-radius: 10px;
       padding: 20px;
-      margin-bottom: 36px;
-    }
-
-    .categories-title {
-      color: #6b449c;
-      font-size: 0.95rem;
-      font-weight: bold;
-      letter-spacing: 0.6px;
-      margin-bottom: 14px;
-      text-transform: uppercase;
-    }
-
-    .categories-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 12px;
-    }
-
-    .cat-card {
-      background-color: #ffffff;
-      border: 1px solid #e6d5a3;
-      border-radius: 8px;
-      padding: 14px 10px;
-      text-decoration: none;
+      text-align: center;
       color: #2c2730;
+      font-weight: bold;
+      margin-bottom: 32px;
+    }
+
+    /* POP-UP MODAL STYLES */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background-color: rgba(18, 12, 26, 0.75);
+      backdrop-filter: blur(4px);
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      position: relative;
+      background-color: #ffffff;
+      border: 2px solid #d4af37;
+      border-radius: 14px;
+      max-width: 760px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+      color: #1a1a1a;
+      margin: auto;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 10;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: #1c1913;
+      color: #f3d28b;
+      border: 1px solid #d4af37;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      background-color: #7b42bc;
+      color: #ffffff;
+    }
+
+    .modal-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      padding: 22px;
+    }
+
+    .modal-gallery {
       display: flex;
       flex-direction: column;
-      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-main-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid #e6d5a3;
+      background-color: #faf5ff;
+    }
+
+    .modal-thumbs {
+      display: flex;
+      flex-wrap: wrap;
       gap: 8px;
-      text-align: center;
-      font-size: 0.88rem;
-      font-weight: bold;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .cat-card:hover {
+    .modal-thumb-btn {
+      width: 56px;
+      height: 56px;
+      padding: 0;
+      border-radius: 6px;
+      border: 2px solid transparent;
+      overflow: hidden;
+      cursor: pointer;
+      background-color: #faf5ff;
+    }
+
+    .modal-thumb-btn.active {
       border-color: #7b42bc;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(123, 66, 188, 0.14);
-      color: #5b2d91;
     }
 
-    .cat-thumb {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
+    .modal-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .modal-title {
+      color: #2c2730;
+      font-size: 1.3rem;
+      font-weight: bold;
+      line-height: 1.3;
+      padding-right: 28px;
+    }
+
+    .modal-price {
+      color: #7b42bc;
+      font-size: 1.4rem;
+      font-weight: bold;
+      margin-top: 4px;
+    }
+
+    .modal-desc {
+      color: #3d3645;
+      font-size: 0.94rem;
+      line-height: 1.6;
+      white-space: pre-line;
       background-color: #faf5ff;
       border: 1px solid #ead8a6;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.45rem;
-    }
-
-    .showcase-carousel {
-      background-color: rgba(255, 255, 255, 0.94);
-      border: 1px solid #d4af37;
-      border-radius: 10px;
-      padding: 20px 22px;
-      margin-bottom: 36px;
-      max-width: 820px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .carousel-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .carousel-title {
-      color: #6b449c;
-      font-size: 0.95rem;
-      font-weight: bold;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .carousel-counter {
-      color: #5a5263;
-      font-size: 0.85rem;
-      font-weight: bold;
-    }
-
-    .carousel-stage {
-      position: relative;
       border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid #e6d5a3;
-      background-color: #faf5ff;
-      aspect-ratio: 16 / 10;
-      max-height: 460px;
+      padding: 12px;
     }
 
-    .carousel-slide {
-      display: none;
-      width: 100%;
-      height: 100%;
-      position: relative;
+    .modal-order-btn {
+      display: block;
+      text-align: center;
+      background-color: #7b42bc;
+      color: #ffffff;
+      border: 1px solid #d4af37;
       text-decoration: none;
+      font-weight: bold;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 0.95rem;
     }
 
-    .carousel-slide.active {
-      display: block;
-    }
-
-    .carousel-slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .carousel-caption {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: linear-gradient(transparent, rgba(24, 15, 36, 0.86));
-      color: #ffffff;
-      padding: 24px 16px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .carousel-caption strong {
-      color: #f3d28b;
-      font-size: 1rem;
-    }
-
-    .carousel-caption span {
-      font-size: 0.85rem;
-    }
-
-    .carousel-btn {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 5;
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background-color: rgba(28, 25, 19, 0.82);
-      color: #f3d28b;
-      border: 1px solid #d4af37;
-      font-size: 1.4rem;
-      line-height: 1;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .carousel-btn:hover {
-      background-color: #7b42bc;
-      color: #ffffff;
-    }
-
-    .carousel-btn.prev {
-      left: 10px;
-    }
-
-    .carousel-btn.next {
-      right: 10px;
-    }
-
-    .carousel-dots {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .carousel-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      border: 1px solid #7b42bc;
-      background-color: #e9dcf8;
-      cursor: pointer;
-      padding: 0;
-    }
-
-    .carousel-dot.active {
-      background-color: #7b42bc;
-      transform: scale(1.15);
-    }
-
-    .clean-video {
-      display: block;
-      width: 100%;
-      max-width: 360px;
-      aspect-ratio: 9 / 16;
-      margin: 0 auto 40px;
-      border-radius: 12px;
-      object-fit: cover;
-      border: 1px solid #d4af37;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
-      background-color: transparent;
-    }
-
-    h2 {
-      color: #f3d28b;
-      margin-bottom: 20px;
-      font-size: 1.5rem;
-    }
-
-    .steps {
-      background-color: rgba(255, 255, 255, 0.94);
-      border: 1px solid #d4af37;
-      border-radius: 10px;
-      padding: 24px;
-      margin-bottom: 40px;
-    }
-
-    .steps h2 {
-      color: #1a1a1a;
-    }
-
-    .steps ol {
-      padding-left: 20px;
-      color: #2c2730;
-    }
-
-    .steps li {
-      margin-bottom: 8px;
+    .modal-order-btn:hover {
+      background-color: #9356da;
     }
 
     footer {
@@ -395,9 +438,19 @@
       font-size: 0.9rem;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 680px) {
       .banner-wrap img {
-        max-height: 160px;
+        max-height: 150px;
+      }
+
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      .modal-content {
+        grid-template-columns: 1fr;
+        padding: 16px;
       }
     }
   </style>
@@ -407,177 +460,398 @@
     <div class="banner-wrap">
       <img src="bannerFinal.jpg" alt="Dreams and Pag3s — Custom Prints. Timeless Souvenirs.">
     </div>
-    <a class="btn" href="https://www.facebook.com/profile.php?id=61558467698665" target="_blank">Order via Facebook Page</a>
 
-    <nav class="shortcut-nav" aria-label="Quick shortcuts">
-      <a class="shortcut-link" href="products.html">🛍️ List of Products</a>
-      <a class="shortcut-link" href="#how-to-order">📋 How to Order</a>
+    <nav class="top-nav" aria-label="Navigation">
+      <a class="nav-pill" href="index.html">🏠 Home</a>
+      <a class="nav-pill" href="https://www.facebook.com/profile.php?id=61558467698665" target="_blank">💬 Order via Facebook</a>
     </nav>
   </header>
 
   <main>
-    <section class="home-search-box" aria-label="Search products">
-      <form class="home-search-form" id="homeSearchForm">
+    <section class="filter-panel" aria-label="Filter products">
+      <div class="search-row">
         <input
           type="search"
-          id="homeSearchInput"
-          class="home-search-input"
-          placeholder="🔍 Maghanap ng item (hal. Katinko, Wallet, Mirror, Case)..."
+          id="productSearch"
+          class="search-input"
+          placeholder="🔍 Maghanap ng item (hal. Katinko, Alcohol, Desk Name, Jewelry Box, Keychain)..."
           aria-label="Maghanap ng produkto">
-        <button type="submit" class="home-search-btn">Hanapin</button>
-      </form>
-    </section>
+      </div>
 
-    <section class="categories-box" aria-label="Categories">
-      <div class="categories-title">Categories</div>
-      <div class="categories-grid">
-        <a class="cat-card" href="products.html">
-          <span class="cat-thumb">✨</span>
-          <span>All Items</span>
-        </a>
-        <a class="cat-card" href="products.html?category=jewelry">
-          <span class="cat-thumb">💍</span>
-          <span>Jewelry Case</span>
-        </a>
-        <a class="cat-card" href="products.html?category=wallets">
-          <span class="cat-thumb">👛</span>
-          <span>Wallets &amp; Cases</span>
-        </a>
-        <a class="cat-card" href="products.html?category=mirrors">
-          <span class="cat-thumb">🪞</span>
-          <span>Compact Mirror</span>
-        </a>
-        <a class="cat-card" href="products.html?category=souvenirs">
-          <span class="cat-thumb">🎁</span>
-          <span>Souvenirs &amp; Gifts</span>
-        </a>
+      <div class="cat-pills" id="catPills">
+        <button type="button" class="cat-pill active" data-category="all">All Items</button>
+        <button type="button" class="cat-pill" data-category="jewelry">Jewelry Case</button>
+        <button type="button" class="cat-pill" data-category="wallets">Wallets &amp; Cases</button>
+        <button type="button" class="cat-pill" data-category="mirrors">Compact Mirror</button>
+        <button type="button" class="cat-pill" data-category="souvenirs">Souvenirs &amp; Gifts</button>
+        <button type="button" class="cat-pill" data-category="desk">Desk Name</button>
+        <button type="button" class="cat-pill" data-category="keychains">Keychains &amp; Tags</button>
+        <button type="button" class="cat-pill" data-category="others">Hangers &amp; Mix</button>
       </div>
     </section>
 
-    <section class="showcase-carousel" aria-label="Featured Products">
-      <div class="carousel-header">
-        <span class="carousel-title">Featured Custom Items</span>
-        <span class="carousel-counter" id="carouselCounter">1 / 3</span>
-      </div>
+    <p class="no-results" id="noResultsMsg">Walang nahanap na item. Subukan ang ibang keyword o piliin ang "All Items".</p>
 
-      <div class="carousel-stage">
-        <button type="button" class="carousel-btn prev" id="prevSlideBtn" aria-label="Nakaraang larawan">&lsaquo;</button>
-
-        <a class="carousel-slide active" href="products.html?search=Katinko">
+    <section class="products-grid" id="productsGrid" aria-label="Product List">
+      <!-- 1. KATINKO WITH CASE -->
+      <article
+        class="product-card"
+        data-category="wallets souvenirs"
+        data-images="katinkocase1.jpg, katinkocase2.jpg, katinkocase3.jpg, katinkocase4.jpg"
+        data-full-desc="• Katinko Ointment 10g with Customized Case
+• Puwedeng magpalagay ng custom name o initials
+• May keychain hook para madaling isabit sa bag o susi
+• Ideal pang-regalo o souvenir">
+        <div class="product-thumb card-clickable">
+          <span class="product-badge">Custom Print</span>
           <img src="katinkocase1.jpg" alt="Katinko with Case — Custom Name Print">
-          <div class="carousel-caption">
-            <strong>Katinko with Case</strong>
-            <span>Custom Name Print &bull; ₱85</span>
+          <span class="view-hint">View details</span>
+        </div>
+        <div class="product-body">
+          <h3 class="product-title card-clickable">Katinko with Case (Custom Name Print)</h3>
+          <p class="product-note">Puwedeng lagyan ng pangalan &bull; Pang-gift o souvenir</p>
+          <div class="product-footer">
+            <span class="product-price">₱85</span>
+            <a class="order-mini-btn" href="https://www.facebook.com/profile.php?id=61558467698665" target="_blank">Order now</a>
           </div>
-        </a>
+        </div>
+      </article>
 
-        <a class="carousel-slide" href="products.html?category=souvenirs">
-          <img src="katinkocase2.jpg" alt="Custom Souvenirs & Gifts">
-          <div class="carousel-caption">
-            <strong>Custom Souvenirs &amp; Gifts</strong>
-            <span>Puwedeng lagyan ng pangalan o design</span>
+      <!-- 2. ALCOHOL -->
+      <article
+        class="product-card"
+        data-category="wallets souvenirs"
+        data-images="Alcohol1.jpg, Alcohol2.jpg, Alcohol3.jpg"
+        data-full-desc="• Customized Alcohol Holder / Bottle with Custom Print
+• Puwedeng magpalagay ng pangalan, event details, o design
+• Madaling bitbitin sa bag o pouch
+• Ideal pang-giveaway, event souvenir, o personal gift">
+        <div class="product-thumb card-clickable">
+          <span class="product-badge">Custom Print</span>
+          <img src="Alcohol1.jpg" alt="Customized Alcohol">
+          <span class="view-hint">View details</span>
+        </div>
+        <div class="product-body">
+          <h3 class="product-title card-clickable">Customized Alcohol</h3>
+          <p class="product-note">Custom print &bull; Pang-giveaway o souvenir</p>
+          <div class="product-footer">
+            <span class="product-price">₱65</span>
+            <a class="order-mini-btn" href="https://www.facebook.com/profile.php?id=61558467698665" target="_blank">Order now</a>
           </div>
-        </a>
+        </div>
+      </article>
 
-        <a class="carousel-slide" href="products.html?category=wallets">
-          <img src="katinkocase3.jpg" alt="Cases & Accessories">
-          <div class="carousel-caption">
-            <strong>Cases &amp; Accessories</strong>
-            <span>Iba't ibang kulay at style</span>
+      <!-- 3. DESK NAME -->
+      <article
+        class="product-card"
+        data-category="desk souvenirs"
+        data-images="DeskName1.jpg, Deskname2.jpg, Deskname3.jpg, Deskname4.jpg, Deskname5.jpg"
+        data-full-desc="• Customized Desk Name Plate / Standee
+• Puwedeng magpalagay ng pangalan, titulo, o custom design
+• Bagay sa office desk, study table, o gift para sa katrabaho/boss
+• May iba't ibang design options">
+        <div class="product-thumb card-clickable">
+          <span class="product-badge">Custom Print</span>
+          <img src="DeskName1.jpg" alt="Customized Desk Name">
+          <span class="view-hint">View details</span>
+        </div>
+        <div class="product-body">
+          <h3 class="product-title card-clickable">Customized Desk Name</h3>
+          <p class="product-note">Pang-desk o office gift &bull; Custom name</p>
+          <div class="product-footer">
+            <span class="product-price">₱150</span>
+            <a class="order-mini-btn" href="https://www.facebook.com/profile.php?id=61558467698665" target="_blank">Order now</a>
           </div>
-        </a>
+        </div>
+      </article>
 
-        <button type="button" class="carousel-btn next" id="nextSlideBtn" aria-label="Susunod na larawan">&rsaquo;</button>
-      </div>
+      <!-- 4. HANGER -->
+      <article
+        class="product-card"
+        data-category="others souvenirs"
+        data-images="Hanger1.jpg, Hanger2.jpg"
+        data-full-desc="• Customized Hanger
+• Puwedeng lagyan ng custom name o label
+• Magandang gamitin sa bridal/wedding prep o personal wardrobe
+• May iba't ibang style">
+        <div class="product-thumb card-clickable">
+          <span class="product-badge">Custom Print</span>
+          <img src="Hanger1.jpg" alt="Customized Hanger">
+          <span class="view-hint">View details</span>
+        </div>
+        <div class="product-body">
+          <h3 class="product-title card-clickable">Customized Hanger</h3>
+          <p class="product-note">Custom label &bull; Prep o souvenir</p>
+          <div class="product-footer">
+            <span class="product-price">₱95</span>
+            <a class="order-mini-btn" href="https://www.facebook.com/profile.php?id=61558467698665" target="_blank">Order now</a>
+          </div>
+        </div>
+      </article>
 
-      <div class="carousel-dots" id="carouselDots"></div>
-    </section>
+      <!-- 5. INSTAMIX -->
+      <article
+        class="product-card"
+        data-category="others souvenirs"
+        data-images="Instamix1.jpg, Instamix2.jpg, Instamix3.jpg, Instamix4.jpg"
+        data-full-desc="• Customized Instamix Pack / Gift Set
+• Puwedeng lagyan ng custom name, message, o event theme
+• Madaling ipamahagi bilang token o souvenir
+• Available sa iba't ibang design">
+        <div class="product-thumb card-clickable">
+          <span class="product-badge">Custom Print</span>
+          <img src="Instamix1.jpg" alt="Customized Instamix">
+          <span class="view-hint">View details</span>
+        </div>
+        <div class="product-body">
+          <h3 class="product-title card-clickable">Customized Instamix</h3>
+          <p class="product-note">Custom pack &bull; Pang-token o giveaway</p>
+          <div class="product-footer">
+            <span class="product-price">₱50</span>
+            <a class="order-mini-btn" href="https://www.facebook.com/profile.php?id=61558467698665" target="_blank">Order now</a>
+          </div>
+        </div>
+      </article>
 
-    <video id="showcaseVideo" class="clean-video" autoplay loop muted playsinline preload="auto">
-      <source src="AQN32xYR1RHJvP_DOdi3jdkHsvkMwU0scrtv0tgT8VymnbjIq6_EwBY7nXYyrTVidN9Xp_KWFRnLlbjOGBRM4394Ip1eYZUxWAaQnxGpx0JQfQ (1).mp4" type="video/mp4">
-      Hindi sinusuportahan ng browser mo ang video playback.
-    </video>
+      <!-- 6. JEWELRY BOX -->
+      <article
+        class="product-card"
+        data-category="jewelry souvenirs"
+        data-images="Jewelrybox1.jpg, Jewelrybox2.jpg, Jewelrybox3.jpg, Jewelrybox4.jpg, Jewelrybox5.jpg, Jewelrybox6.jpg, Jewelrybox7.jpg"
+        data-full-desc="• Customized Jewelry Box / Case
+• Puwedeng magpalagay ng custom name o initials
+• May compartments para sa singsing, hikaw, kwintas, at accessories
+• Ideal pang-regalo, bridesmaid gift, o travel organizer">
+        <div class="product-thumb card-clickable">
+          <span class="product-badge">Custom Print</span>
+          <img src="Jewelrybox1.jpg" alt="Customized Jewelry Box">
+          <span class="view-hint">View details</span>
+        </div>
+        <div class="product-body">
+          <h3 class="product-title card-clickable">Customized Jewelry Box</h3>
+          <p class="product-note">Custom name &bull; Jewelry &amp; accessories case</p>
+          <div class="product-footer">
+            <span class="product-price">₱180</span>
+            <a class="order-mini-btn" href="https://www.facebook.com/profile.php?id=61558467698665" target="_blank">Order now</a>
+          </div>
+        </div>
+      </article>
 
-    <section class="steps" id="how-to-order">
-      <h2>How to Order</h2>
-      <ol>
-        <li>Choose the item and the custom name or design you want.</li>
-        <li>Click <strong>Order via Facebook Page</strong> or <strong>Order now</strong>.</li>
-        <li>Confirm the price, customized details, payment, and delivery/pickup in the chat..</li>
-      </ol>
+      <!-- 7. KEYCHAIN NAME -->
+      <article
+        class="product-card"
+        data-category="keychains wallets souvenirs"
+        data-images="KeyChainName1.jpg, KeychainName2.jpg, KeyChainName3.jpg, KeyChainName4.jpg"
+        data-full-desc="• Customized Name Keychain
+• Puwedeng magpalagay ng pangalan o initials
+• Madaling ikabit sa bag, pouch, o susi
+• Swak pang-souvenir, giveaway, o regalo">
+        <div class="product-thumb card-clickable">
+          <span class="product-badge">Custom Print</span>
+          <img src="KeyChainName1.jpg" alt="Customized Name Keychain">
+          <span class="view-hint">View details</span>
+        </div>
+        <div class="product-body">
+          <h3 class="product-title card-clickable">Customized Name Keychain</h3>
+          <p class="product-note">Custom name &bull; Bag o susi souvenir</p>
+          <div class="product-footer">
+            <span class="product-price">₱75</span>
+            <a class="order-mini-btn" href="https://www.facebook.com/profile.php?id=61558467698665" target="_blank">Order now</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 8. NAMETAG -->
+      <article
+        class="product-card"
+        data-category="keychains souvenirs"
+        data-images="Nametag1.jpg"
+        data-full-desc="• Customized Nametag
+• Puwedeng magpalagay ng pangalan o custom text
+• Malinis at madaling basahin
+• Puwede sa school, event, o souvenir">
+        <div class="product-thumb card-clickable">
+          <span class="product-badge">Custom Print</span>
+          <img src="Nametag1.jpg" alt="Customized Nametag">
+          <span class="view-hint">View details</span>
+        </div>
+        <div class="product-body">
+          <h3 class="product-title card-clickable">Customized Nametag</h3>
+          <p class="product-note">Custom name &bull; Event o souvenir</p>
+          <div class="product-footer">
+            <span class="product-price">₱60</span>
+            <a class="order-mini-btn" href="https://www.facebook.com/profile.php?id=61558467698665" target="_blank">Order now</a>
+          </div>
+        </div>
+      </article>
     </section>
   </main>
+
+  <!-- POP-UP PRODUCT DETAILS MODAL -->
+  <div class="modal-backdrop" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Isara">&times;</button>
+      <div class="modal-content">
+        <div class="modal-gallery">
+          <img id="modalMainImg" class="modal-main-img" src="" alt="">
+          <div class="modal-thumbs" id="modalThumbs"></div>
+        </div>
+        <div class="modal-info">
+          <div>
+            <h2 class="modal-title" id="modalTitle"></h2>
+            <div class="modal-price" id="modalPrice"></div>
+          </div>
+          <div class="modal-desc" id="modalDesc"></div>
+          <a class="modal-order-btn" href="https://www.facebook.com/profile.php?id=61558467698665" target="_blank">Order via Facebook Page</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <footer>
     <p>Dreams and Pag3s &bull; Custom Prints. Timeless Souvenirs.</p>
   </footer>
 
   <script>
-    const homeSearchForm = document.getElementById("homeSearchForm");
-    const homeSearchInput = document.getElementById("homeSearchInput");
-    const showcaseVideo = document.getElementById("showcaseVideo");
+    const productSearch = document.getElementById("productSearch");
+    const catPills = document.querySelectorAll(".cat-pill");
+    const productCards = document.querySelectorAll(".product-card");
+    const noResultsMsg = document.getElementById("noResultsMsg");
 
-    if (homeSearchForm && homeSearchInput) {
-      homeSearchForm.addEventListener("submit", (event) => {
-        event.preventDefault();
-        const query = homeSearchInput.value.trim();
-        if (query) {
-          window.location.href = "products.html?search=" + encodeURIComponent(query);
-        } else {
-          window.location.href = "products.html";
+    let activeCategory = "all";
+
+    function applyFilters() {
+      const keyword = (productSearch ? productSearch.value : "").trim().toLowerCase();
+      let visibleCount = 0;
+
+      productCards.forEach((card) => {
+        const categories = (card.dataset.category || "all").toLowerCase().split(/\s+/);
+        const title = (card.querySelector(".product-title")?.textContent || "").toLowerCase();
+        const note = (card.querySelector(".product-note")?.textContent || "").toLowerCase();
+        const fullDesc = (card.dataset.fullDesc || "").toLowerCase();
+
+        const matchesCategory = activeCategory === "all" || categories.includes(activeCategory);
+        const matchesSearch = !keyword || title.includes(keyword) || note.includes(keyword) || fullDesc.includes(keyword);
+        const isVisible = matchesCategory && matchesSearch;
+
+        card.style.display = isVisible ? "flex" : "none";
+        if (isVisible) visibleCount++;
+      });
+
+      if (noResultsMsg) {
+        noResultsMsg.style.display = visibleCount === 0 ? "block" : "none";
+      }
+    }
+
+    function setActiveCategory(category) {
+      activeCategory = category || "all";
+      catPills.forEach((pill) => {
+        pill.classList.toggle("active", pill.dataset.category === activeCategory);
+      });
+      applyFilters();
+    }
+
+    catPills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        setActiveCategory(pill.dataset.category);
+      });
+    });
+
+    if (productSearch) {
+      productSearch.addEventListener("input", applyFilters);
+    }
+
+    // POP-UP MODAL LOGIC
+    const productModal = document.getElementById("productModal");
+    const modalCloseBtn = document.getElementById("modalCloseBtn");
+    const modalMainImg = document.getElementById("modalMainImg");
+    const modalThumbs = document.getElementById("modalThumbs");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalPrice = document.getElementById("modalPrice");
+    const modalDesc = document.getElementById("modalDesc");
+
+    function openProductModal(card) {
+      const title = card.querySelector(".product-title")?.textContent || "";
+      const price = card.querySelector(".product-price")?.textContent || "";
+      const fallbackImg = card.querySelector(".product-thumb img")?.getAttribute("src") || "";
+      const fullDesc = card.dataset.fullDesc || card.querySelector(".product-note")?.textContent || "";
+
+      const imageList = (card.dataset.images || fallbackImg)
+        .split(",")
+        .map((src) => src.trim())
+        .filter(Boolean);
+
+      modalTitle.textContent = title;
+      modalPrice.textContent = price;
+      modalDesc.textContent = fullDesc;
+
+      modalMainImg.src = imageList[0] || fallbackImg;
+      modalMainImg.alt = title;
+      modalThumbs.innerHTML = "";
+
+      if (imageList.length > 1) {
+        imageList.forEach((imgSrc, index) => {
+          const thumbBtn = document.createElement("button");
+          thumbBtn.type = "button";
+          thumbBtn.className = "modal-thumb-btn" + (index === 0 ? " active" : "");
+          thumbBtn.innerHTML = `<img src="${imgSrc}" alt="${title} preview ${index + 1}">`;
+
+          thumbBtn.addEventListener("click", () => {
+            modalMainImg.src = imgSrc;
+            modalThumbs.querySelectorAll(".modal-thumb-btn").forEach((b) => b.classList.remove("active"));
+            thumbBtn.classList.add("active");
+          });
+
+          modalThumbs.appendChild(thumbBtn);
+        });
+      }
+
+      productModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeProductModal() {
+      productModal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    productCards.forEach((card) => {
+      card.querySelectorAll(".card-clickable").forEach((el) => {
+        el.addEventListener("click", () => openProductModal(card));
+      });
+    });
+
+    if (modalCloseBtn) {
+      modalCloseBtn.addEventListener("click", closeProductModal);
+    }
+
+    if (productModal) {
+      productModal.addEventListener("click", (event) => {
+        if (event.target === productModal) {
+          closeProductModal();
         }
       });
     }
 
-    if (showcaseVideo) {
-      showcaseVideo.muted = true;
-      showcaseVideo.play().catch(() => {});
-    }
-
-    const slides = document.querySelectorAll(".carousel-slide");
-    const prevSlideBtn = document.getElementById("prevSlideBtn");
-    const nextSlideBtn = document.getElementById("nextSlideBtn");
-    const dotsContainer = document.getElementById("carouselDots");
-    const carouselCounter = document.getElementById("carouselCounter");
-
-    let currentSlide = 0;
-
-    function updateCarousel(index) {
-      if (!slides.length) return;
-      currentSlide = (index + slides.length) % slides.length;
-
-      slides.forEach((slide, i) => {
-        slide.classList.toggle("active", i === currentSlide);
-      });
-
-      if (dotsContainer) {
-        dotsContainer.querySelectorAll(".carousel-dot").forEach((dot, i) => {
-          dot.classList.toggle("active", i === currentSlide);
-        });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && productModal.classList.contains("open")) {
+        closeProductModal();
       }
+    });
 
-      if (carouselCounter) {
-        carouselCounter.textContent = `${currentSlide + 1} / ${slides.length}`;
-      }
+    // Basahin ang ?category= at ?search= galing sa index.html
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialSearch = urlParams.get("search");
+    const initialCategory = urlParams.get("category");
+
+    if (initialSearch && productSearch) {
+      productSearch.value = initialSearch;
     }
 
-    if (slides.length && dotsContainer) {
-      slides.forEach((_, i) => {
-        const dot = document.createElement("button");
-        dot.type = "button";
-        dot.className = "carousel-dot" + (i === 0 ? " active" : "");
-        dot.setAttribute("aria-label", `Slide ${i + 1}`);
-        dot.addEventListener("click", () => updateCarousel(i));
-        dotsContainer.appendChild(dot);
-      });
-    }
-
-    if (prevSlideBtn) {
-      prevSlideBtn.addEventListener("click", () => updateCarousel(currentSlide - 1));
-    }
-
-    if (nextSlideBtn) {
-      nextSlideBtn.addEventListener("click", () => updateCarousel(currentSlide + 1));
+    if (initialCategory) {
+      setActiveCategory(initialCategory);
+    } else {
+      applyFilters();
     }
   </script>
 </body>
