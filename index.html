@@ -210,6 +210,142 @@
       font-size: 1.45rem;
     }
 
+    .showcase-carousel {
+      background-color: rgba(255, 255, 255, 0.94);
+      border: 1px solid #d4af37;
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 36px;
+      max-width: 680px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .carousel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .carousel-title {
+      color: #6b449c;
+      font-size: 0.95rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .carousel-counter {
+      color: #5a5263;
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+
+    .carousel-stage {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #e6d5a3;
+      background-color: #faf5ff;
+      aspect-ratio: 4 / 3;
+    }
+
+    .carousel-slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      position: relative;
+      text-decoration: none;
+    }
+
+    .carousel-slide.active {
+      display: block;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .carousel-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(transparent, rgba(24, 15, 36, 0.86));
+      color: #ffffff;
+      padding: 24px 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .carousel-caption strong {
+      color: #f3d28b;
+      font-size: 1rem;
+    }
+
+    .carousel-caption span {
+      font-size: 0.85rem;
+    }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: rgba(28, 25, 19, 0.82);
+      color: #f3d28b;
+      border: 1px solid #d4af37;
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .carousel-btn:hover {
+      background-color: #7b42bc;
+      color: #ffffff;
+    }
+
+    .carousel-btn.prev {
+      left: 10px;
+    }
+
+    .carousel-btn.next {
+      right: 10px;
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .carousel-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid #7b42bc;
+      background-color: #e9dcf8;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .carousel-dot.active {
+      background-color: #7b42bc;
+      transform: scale(1.15);
+    }
+
     .clean-video {
       display: block;
       width: 100%;
@@ -317,6 +453,45 @@
       </div>
     </section>
 
+    <section class="showcase-carousel" aria-label="Featured Products">
+      <div class="carousel-header">
+        <span class="carousel-title">Featured Custom Items</span>
+        <span class="carousel-counter" id="carouselCounter">1 / 3</span>
+      </div>
+
+      <div class="carousel-stage">
+        <button type="button" class="carousel-btn prev" id="prevSlideBtn" aria-label="Nakaraang larawan">&lsaquo;</button>
+
+        <a class="carousel-slide active" href="products.html?search=Katinko">
+          <img src="katinkocase1.jpg" alt="Katinko with Case — Custom Name Print">
+          <div class="carousel-caption">
+            <strong>Katinko with Case</strong>
+            <span>Custom Name Print &bull; ₱85</span>
+          </div>
+        </a>
+
+        <a class="carousel-slide" href="products.html?category=souvenirs">
+          <img src="katinkocase2.jpg" alt="Custom Souvenirs & Gifts">
+          <div class="carousel-caption">
+            <strong>Custom Souvenirs &amp; Gifts</strong>
+            <span>Puwedeng lagyan ng pangalan o design</span>
+          </div>
+        </a>
+
+        <a class="carousel-slide" href="products.html?category=wallets">
+          <img src="katinkocase3.jpg" alt="Cases & Accessories">
+          <div class="carousel-caption">
+            <strong>Cases &amp; Accessories</strong>
+            <span>Iba't ibang kulay at style</span>
+          </div>
+        </a>
+
+        <button type="button" class="carousel-btn next" id="nextSlideBtn" aria-label="Susunod na larawan">&rsaquo;</button>
+      </div>
+
+      <div class="carousel-dots" id="carouselDots"></div>
+    </section>
+
     <video id="showcaseVideo" class="clean-video" autoplay loop muted playsinline preload="auto">
       <source src="AQN32xYR1RHJvP_DOdi3jdkHsvkMwU0scrtv0tgT8VymnbjIq6_EwBY7nXYyrTVidN9Xp_KWFRnLlbjOGBRM4394Ip1eYZUxWAaQnxGpx0JQfQ (1).mp4" type="video/mp4">
       Hindi sinusuportahan ng browser mo ang video playback.
@@ -356,6 +531,52 @@
     if (showcaseVideo) {
       showcaseVideo.muted = true;
       showcaseVideo.play().catch(() => {});
+    }
+
+    const slides = document.querySelectorAll(".carousel-slide");
+    const prevSlideBtn = document.getElementById("prevSlideBtn");
+    const nextSlideBtn = document.getElementById("nextSlideBtn");
+    const dotsContainer = document.getElementById("carouselDots");
+    const carouselCounter = document.getElementById("carouselCounter");
+
+    let currentSlide = 0;
+
+    function updateCarousel(index) {
+      if (!slides.length) return;
+      currentSlide = (index + slides.length) % slides.length;
+
+      slides.forEach((slide, i) => {
+        slide.classList.toggle("active", i === currentSlide);
+      });
+
+      if (dotsContainer) {
+        dotsContainer.querySelectorAll(".carousel-dot").forEach((dot, i) => {
+          dot.classList.toggle("active", i === currentSlide);
+        });
+      }
+
+      if (carouselCounter) {
+        carouselCounter.textContent = `${currentSlide + 1} / ${slides.length}`;
+      }
+    }
+
+    if (slides.length && dotsContainer) {
+      slides.forEach((_, i) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "carousel-dot" + (i === 0 ? " active" : "");
+        dot.setAttribute("aria-label", `Slide ${i + 1}`);
+        dot.addEventListener("click", () => updateCarousel(i));
+        dotsContainer.appendChild(dot);
+      });
+    }
+
+    if (prevSlideBtn) {
+      prevSlideBtn.addEventListener("click", () => updateCarousel(currentSlide - 1));
+    }
+
+    if (nextSlideBtn) {
+      nextSlideBtn.addEventListener("click", () => updateCarousel(currentSlide + 1));
     }
   </script>
 </body>
