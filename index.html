@@ -325,12 +325,21 @@
       transform: scale(1.2);
     }
 
+    .reels-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
     .clean-video {
       display: block;
       width: 100%;
-      max-width: 360px;
+      max-width: 340px;
       aspect-ratio: 9 / 16;
-      margin: 0 auto 40px;
+      margin: 0;
       border-radius: 12px;
       object-fit: cover;
       border: 1px solid #d4af37;
@@ -373,6 +382,13 @@
       border-top: 1px solid #d4af37;
       color: #f5f2eb;
       font-size: 0.9rem;
+    }
+
+    @media (max-width: 720px) {
+      .reels-row {
+        flex-direction: column;
+        align-items: center;
+      }
     }
 
     @media (max-width: 600px) {
@@ -501,8 +517,8 @@
             <span>Custom name &bull; pang-regalo o souvenir</span>
           </div>
         </a>
-        
-        <a class="carousel-slide" href="products.html?search=Alcohol">
+
+        <a class="carousel-slide" href="products.html?search=Ref">
           <img src="RefMagnets.jpg" alt="Personalized Ref Magnets">
           <div class="carousel-caption">
             <strong>Ref Magnets</strong>
@@ -516,10 +532,17 @@
       <div class="carousel-dots" id="carouselDots"></div>
     </section>
 
-    <video id="showcaseVideo" class="clean-video" autoplay loop muted playsinline preload="auto">
-      <source src="AQN32xYR1RHJvP_DOdi3jdkHsvkMwU0scrtv0tgT8VymnbjIq6_EwBY7nXYyrTVidN9Xp_KWFRnLlbjOGBRM4394Ip1eYZUxWAaQnxGpx0JQfQ (1).mp4" type="video/mp4">
-      Hindi sinusuportahan ng browser mo ang video playback.
-    </video>
+    <div class="reels-row">
+      <video id="showcaseVideo" class="clean-video" autoplay loop muted playsinline preload="auto">
+        <source src="AQN32xYR1RHJvP_DOdi3jdkHsvkMwU0scrtv0tgT8VymnbjIq6_EwBY7nXYyrTVidN9Xp_KWFRnLlbjOGBRM4394Ip1eYZUxWAaQnxGpx0JQfQ (1).mp4" type="video/mp4">
+        Hindi sinusuportahan ng browser mo ang video playback.
+      </video>
+
+      <video id="showcaseVideo2" class="clean-video" autoplay loop muted playsinline preload="auto">
+        <source src="VideoReel2.mp4" type="video/mp4">
+        Hindi sinusuportahan ng browser mo ang video playback.
+      </video>
+    </div>
 
     <section class="steps" id="how-to-order">
       <h2>How to Order</h2>
@@ -539,6 +562,7 @@
     const homeSearchForm = document.getElementById("homeSearchForm");
     const homeSearchInput = document.getElementById("homeSearchInput");
     const showcaseVideo = document.getElementById("showcaseVideo");
+    const showcaseVideo2 = document.getElementById("showcaseVideo2");
 
     if (homeSearchForm && homeSearchInput) {
       homeSearchForm.addEventListener("submit", (event) => {
@@ -555,6 +579,11 @@
     if (showcaseVideo) {
       showcaseVideo.muted = true;
       showcaseVideo.play().catch(() => {});
+    }
+
+    if (showcaseVideo2) {
+      showcaseVideo2.muted = true;
+      showcaseVideo2.play().catch(() => {});
     }
 
     const slides = document.querySelectorAll(".carousel-slide");
