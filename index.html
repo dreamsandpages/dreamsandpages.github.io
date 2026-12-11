@@ -325,7 +325,7 @@
       transform: scale(1.2);
     }
 
-  .reels-row {
+    .reels-row {
       display: flex;
       flex-wrap: nowrap;
       justify-content: center;
@@ -347,18 +347,6 @@
       background-color: transparent;
     }
 
-    @media (max-width: 720px) {
-      .reels-row {
-        flex-wrap: wrap;
-        flex-direction: column;
-        align-items: center;
-      }
-
-      .clean-video {
-        width: 100%;
-        max-width: 340px;
-      }
-
     h2 {
       color: #f3d28b;
       margin-bottom: 20px;
@@ -370,36 +358,56 @@
       border: 1px solid #d4af37;
       border-radius: 10px;
       padding: 24px;
-      margin-bottom: 40px;
+      margin-bottom: 32px;
+      color: #2c2730;
     }
 
     .steps h2 {
       color: #1a1a1a;
+      margin-bottom: 14px;
+      font-size: 1.4rem;
     }
 
     .steps ol {
-      padding-left: 20px;
+      padding-left: 22px;
       color: #2c2730;
     }
 
     .steps li {
       margin-bottom: 8px;
+      color: #2c2730;
     }
 
     footer {
       text-align: center;
       padding: 18px 20px;
       margin-top: 24px;
-      background-color: rgba(28, 25, 19, 0.82);
+      background-color: rgba(28, 25, 19, 0.88);
       border-top: 1px solid #d4af37;
       color: #f5f2eb;
       font-size: 0.9rem;
     }
 
+    footer a {
+      color: #f3d28b;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
     @media (max-width: 720px) {
       .reels-row {
+        flex-wrap: wrap;
         flex-direction: column;
         align-items: center;
+      }
+
+      .clean-video {
+        width: 100%;
+        max-width: 340px;
       }
     }
 
@@ -555,7 +563,7 @@
         Hindi sinusuportahan ng browser mo ang video playback.
       </video>
 
-        <video id="showcaseVideo3" class="clean-video" autoplay loop muted playsinline preload="auto">
+      <video id="showcaseVideo3" class="clean-video" autoplay loop muted playsinline preload="auto">
         <source src="AQNlfUvfWpgnWLNuvYBZFEaCz2RL62LcmyplfLzIS7ehiL5iDKB-R8ro5laBLgh-20FkZf8yom6YsjCur8LhOP0cV-6Lui9LmmoL8nM7SCy6UQ.mp4" type="video/mp4">
         Hindi sinusuportahan ng browser mo ang video playback.
       </video>
@@ -572,7 +580,7 @@
   </main>
 
   <footer>
-    <p>Dreams and Pag3s &bull; Custom Prints. Timeless Souvenirs. &bull; <a href="privacy-policy.html" style="color: #f3d28b; text-decoration: none; font-weight: bold;">Privacy Policy</a></p>
+    <p>Dreams and Pag3s &bull; Custom Prints. Timeless Souvenirs. &bull; <a href="privacy-policy.html">Privacy Policy</a></p>
   </footer>
 
   <script>
@@ -580,6 +588,7 @@
     const homeSearchInput = document.getElementById("homeSearchInput");
     const showcaseVideo = document.getElementById("showcaseVideo");
     const showcaseVideo2 = document.getElementById("showcaseVideo2");
+    const showcaseVideo3 = document.getElementById("showcaseVideo3");
 
     if (homeSearchForm && homeSearchInput) {
       homeSearchForm.addEventListener("submit", (event) => {
@@ -593,15 +602,12 @@
       });
     }
 
-    if (showcaseVideo) {
-      showcaseVideo.muted = true;
-      showcaseVideo.play().catch(() => {});
-    }
-
-    if (showcaseVideo2) {
-      showcaseVideo2.muted = true;
-      showcaseVideo2.play().catch(() => {});
-    }
+    [showcaseVideo, showcaseVideo2, showcaseVideo3].forEach((vid) => {
+      if (vid) {
+        vid.muted = true;
+        vid.play().catch(() => {});
+      }
+    });
 
     const slides = document.querySelectorAll(".carousel-slide");
     const prevSlideBtn = document.getElementById("prevSlideBtn");
