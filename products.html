@@ -69,6 +69,7 @@
       border-radius: 999px;
       font-size: 0.88rem;
       font-weight: bold;
+      cursor: pointer;
     }
 
     .nav-pill:hover {
@@ -413,6 +414,12 @@
       padding: 12px;
     }
 
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
     .modal-order-btn {
       display: block;
       text-align: center;
@@ -424,17 +431,160 @@
       padding: 12px 18px;
       border-radius: 8px;
       font-size: 0.95rem;
+      cursor: pointer;
     }
 
     .modal-order-btn:hover {
       background-color: #9356da;
     }
 
+    .modal-inquiry-btn {
+      display: block;
+      text-align: center;
+      background-color: #1c1913;
+      color: #f3d28b;
+      border: 1px solid #d4af37;
+      font-weight: bold;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .modal-inquiry-btn:hover {
+      background-color: #d4af37;
+      color: #111111;
+    }
+
+    /* INQUIRY MODAL STYLES */
+    .inquiry-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background-color: rgba(18, 12, 28, 0.76);
+      backdrop-filter: blur(4px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .inquiry-backdrop.open {
+      display: flex;
+    }
+
+    .inquiry-modal {
+      width: 100%;
+      max-width: 480px;
+      background-color: #ffffff;
+      color: #2c2730;
+      border: 2px solid #d4af37;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
+      position: relative;
+      margin: auto;
+    }
+
+    .inquiry-modal h2 {
+      color: #5b2d91;
+      font-size: 1.3rem;
+      margin-bottom: 6px;
+    }
+
+    .inquiry-modal p.sub {
+      font-size: 0.88rem;
+      color: #5a5263;
+      margin-bottom: 16px;
+    }
+
+    .inquiry-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: #1c1913;
+      color: #f3d28b;
+      border: 1px solid #d4af37;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .inquiry-close:hover {
+      background-color: #7b42bc;
+      color: #ffffff;
+    }
+
+    .inquiry-field {
+      margin-bottom: 12px;
+    }
+
+    .inquiry-field label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: bold;
+      color: #2c2730;
+      margin-bottom: 4px;
+    }
+
+    .inquiry-field input,
+    .inquiry-field select,
+    .inquiry-field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d4af37;
+      border-radius: 8px;
+      font-family: Arial, sans-serif;
+      font-size: 0.92rem;
+      color: #1a1a1a;
+      background-color: #faf5ff;
+    }
+
+    .inquiry-submit {
+      width: 100%;
+      background-color: #7b42bc;
+      color: #ffffff;
+      border: 1px solid #d4af37;
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-weight: bold;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .inquiry-submit:hover {
+      background-color: #9356da;
+    }
+
+    .inquiry-status {
+      margin-top: 10px;
+      font-size: 0.88rem;
+      font-weight: bold;
+      color: #5b2d91;
+      min-height: 20px;
+    }
+
+    .inquiry-policy-note {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: #5a5263;
+      text-align: center;
+    }
+
+    .inquiry-policy-note a {
+      color: #6b449c;
+      font-weight: bold;
+    }
+
     footer {
       text-align: center;
       padding: 18px 20px;
       margin-top: 24px;
-      background-color: rgba(28, 25, 19, 0.82);
+      background-color: rgba(28, 25, 19, 0.88);
       border-top: 1px solid #d4af37;
       color: #f5f2eb;
       font-size: 0.9rem;
@@ -465,6 +615,7 @@
 
     <nav class="top-nav" aria-label="Navigation">
       <a class="nav-pill" href="index.html">🏠 Home</a>
+      <button type="button" class="nav-pill" id="openInquiryBtn">✉️ Send Inquiry</button>
       <a class="nav-pill" href="https://www.facebook.com/profile.php?id=61558467698665" target="_blank">💬 Order via Facebook</a>
     </nav>
   </header>
@@ -492,7 +643,6 @@
     <p class="no-results" id="noResultsMsg">Walang nahanap na item. Subukan ang ibang keyword o piliin ang "All Items".</p>
 
     <section class="products-grid" id="productsGrid" aria-label="Product List">
-      <!-- SAMPLE PRODUCT 1: KATINKO WITH CASE -->
       <article
         class="product-card"
         data-category="wallets souvenirs"
@@ -512,14 +662,15 @@
           </div>
         </div>
       </article>
+
       <article
         class="product-card"
         data-category="wallets souvenirs"
         data-images="katinkocase1.jpg, katinkocase2.jpg, katinkocase3.jpg, katinkocase4.jpg"
         data-full-desc="• Katinko Ointment 10g with Customized Leatherette Case
-• Puwedeng magpalagay ng custom name o initials
-• May keychain hook para madaling isabit sa bag o susi
-• Available sa iba't ibang kulay — ideal pang-regalo o souvenir">
+- Puwedeng magpalagay ng custom name o initials
+- May keychain hook para madaling isabit sa bag o susi
+- Available sa iba't ibang kulay — ideal pang-regalo o souvenir">
         <div class="product-thumb card-clickable">
           <span class="product-badge">Custom Print</span>
           <img src="katinkocase1.jpg" alt="Katinko with Case — Custom Name Print">
@@ -534,16 +685,17 @@
           </div>
         </div>
       </article>
+
       <article
         class="product-card"
         data-category="wallets souvenirs"
         data-images="Mug1.jpg, Mug2.jpg, Mug3.jpg"
         data-full-desc="• Personalized Ceramic Mug with Warmer
-• Puwedeng magpalagay ng custom name o initials
-• Available sa iba't ibang kulay — ideal pang-regalo o souvenir">
+- Puwedeng magpalagay ng custom name o initials
+- Available sa iba't ibang kulay — ideal pang-regalo o souvenir">
         <div class="product-thumb card-clickable">
           <span class="product-badge">Custom Print</span>
-          <img src="Mug1.jpg" alt="Katinko with Case — Custom Name Print">
+          <img src="Mug1.jpg" alt="Personalized Ceramic Mug">
           <span class="view-hint">View details</span>
         </div>
         <div class="product-body">
@@ -555,16 +707,17 @@
           </div>
         </div>
       </article>
+
       <article
         class="product-card"
         data-category="wallets souvenirs"
         data-images="Nordic1.jpg, Nordic2.jpg, Nordic3.jpg, Nordic4.jpg, Nordic5.jpg"
         data-full-desc="• Personalized Nordic Mug with cover
-• Puwedeng magpalagay ng custom name o initials
-• Available sa iba't ibang kulay — ideal pang-regalo o souvenir">
+- Puwedeng magpalagay ng custom name o initials
+- Available sa iba't ibang kulay — ideal pang-regalo o souvenir">
         <div class="product-thumb card-clickable">
           <span class="product-badge">Custom Print</span>
-          <img src="Nordic1.jpg" alt="Katinko with Case — Custom Name Print">
+          <img src="Nordic1.jpg" alt="Personalized Nordic Mugs">
           <span class="view-hint">View details</span>
         </div>
         <div class="product-body">
@@ -576,17 +729,17 @@
           </div>
         </div>
       </article>
+
       <article
         class="product-card"
-        data-category="souvenirs & gifts"
+        data-category="souvenirs"
         data-images="DeskName1.jpg, Deskname2.jpg, Deskname3.jpg, Deskname4.jpg"
-        data-full-desc="• Katinko Ointment 10g with Customized Leatherette Case
-• Puwedeng magpalagay ng custom name o initials
-• May keychain hook para madaling isabit sa bag o susi
-• Available sa iba't ibang kulay — ideal pang-regalo o souvenir">
+        data-full-desc="• 3D Printed Personalized Desk Name Plate
+- Puwedeng magpalagay ng custom name o initials
+- Available sa iba't ibang kulay — ideal pang-regalo o souvenir">
         <div class="product-thumb card-clickable">
           <span class="product-badge">Custom Print</span>
-          <img src="DeskName1.jpg" alt="Katinko with Case — Custom Name Print">
+          <img src="DeskName1.jpg" alt="3D Printed Personalized Desk Name Plate">
           <span class="view-hint">View details</span>
         </div>
         <div class="product-body">
@@ -598,17 +751,17 @@
           </div>
         </div>
       </article>
+
       <article
         class="product-card"
         data-category="wallets souvenirs"
         data-images="KeyChainName1.jpg, KeychainName2.jpg, KeyChainName3.jpg, KeyChainName4.jpg"
-        data-full-desc="• Katinko Ointment 10g with Customized Leatherette Case
-• Puwedeng magpalagay ng custom name o initials
-• May keychain hook para madaling isabit sa bag o susi
-• Available sa iba't ibang kulay — ideal pang-regalo o souvenir">
+        data-full-desc="• 3D Printed One Color Keychain
+- Puwedeng magpalagay ng custom name o initials
+- Available sa iba't ibang kulay — ideal pang-regalo o souvenir">
         <div class="product-thumb card-clickable">
           <span class="product-badge">Custom Print</span>
-          <img src="KeyChainName1.jpg" alt="Katinko with Case — Custom Name Print">
+          <img src="KeyChainName1.jpg" alt="3D Printed One Color Keychain">
           <span class="view-hint">View details</span>
         </div>
         <div class="product-body">
@@ -620,17 +773,17 @@
           </div>
         </div>
       </article>
-       <article
+
+      <article
         class="product-card"
         data-category="wallets souvenirs"
         data-images="Instamix1.jpg, Instamix2.jpg, Instamix3.jpg, Instamix4.jpg"
-        data-full-desc="• Katinko Ointment 10g with Customized Leatherette Case
-• Puwedeng magpalagay ng custom name o initials
-• May keychain hook para madaling isabit sa bag o susi
-• Available sa iba't ibang kulay — ideal pang-regalo o souvenir">
+        data-full-desc="• Instax Mini inspired Photo Pop-up Keychain
+- Puwedeng magpalagay ng custom name o initials
+- Available sa iba't ibang kulay — ideal pang-regalo o souvenir">
         <div class="product-thumb card-clickable">
           <span class="product-badge">Custom Print</span>
-          <img src="Instamix1.jpg" alt="Katinko with Case — Custom Name Print">
+          <img src="Instamix1.jpg" alt="Instax Mini inspired Photo Pop-up Keychain">
           <span class="view-hint">View details</span>
         </div>
         <div class="product-body">
@@ -642,17 +795,17 @@
           </div>
         </div>
       </article>
+
       <article
         class="product-card"
         data-category="wallets souvenirs"
         data-images="Nametag1.jpg, Nametag2.jpg"
-        data-full-desc="• Katinko Ointment 10g with Customized Leatherette Case
-• Puwedeng magpalagay ng custom name o initials
-• May keychain hook para madaling isabit sa bag o susi
-• Available sa iba't ibang kulay — ideal pang-regalo o souvenir">
+        data-full-desc="• 3D Nametag / Name plate for students
+- Puwedeng magpalagay ng custom name o initials
+- Available sa iba't ibang kulay — ideal pang-regalo o souvenir">
         <div class="product-thumb card-clickable">
           <span class="product-badge">Custom Print</span>
-          <img src="Nametag1.jpg" alt="Katinko with Case — Custom Name Print">
+          <img src="Nametag1.jpg" alt="3D Nametag / Name plate for students">
           <span class="view-hint">View details</span>
         </div>
         <div class="product-body">
@@ -664,16 +817,17 @@
           </div>
         </div>
       </article>
+
       <article
         class="product-card"
-        data-category="wallets souvenirs"
+        data-category="jewelry souvenirs"
         data-images="Jewelrybox1.jpg, Jewelrybox2.jpg, Jewelrybox3.jpg, Jewelrybox4.jpg, Jewelrybox5.jpg, Jewelrybox6.jpg, Jewelrybox7.jpg"
         data-full-desc="• Personalized Jewelrybox
-• Puwedeng magpalagay ng custom name o initials
-• Available sa iba't ibang kulay — ideal pang-regalo o souvenir">
+- Puwedeng magpalagay ng custom name o initials
+- Available sa iba't ibang kulay — ideal pang-regalo o souvenir">
         <div class="product-thumb card-clickable">
           <span class="product-badge">Custom Print</span>
-          <img src="Jewelrybox1.jpg" alt="Katinko with Case — Custom Name Print">
+          <img src="Jewelrybox1.jpg" alt="Personalized Square Jewelry Box">
           <span class="view-hint">View details</span>
         </div>
         <div class="product-body">
@@ -684,16 +838,18 @@
             <a class="order-mini-btn" href="https://www.facebook.com/profile.php?id=61558467698665" target="_blank">Order now</a>
           </div>
         </div>
-      </article><article
+      </article>
+
+      <article
         class="product-card"
         data-category="wallets souvenirs"
         data-images="Hanger1.jpg, Hanger2.jpg"
-        data-full-desc="• Personalized Jewelrybox
-• Puwedeng magpalagay ng custom name o initials
-• Available sa iba't ibang kulay — ideal pang-regalo o souvenir">
+        data-full-desc="• Personalized Wooden Hanger
+- Puwedeng magpalagay ng custom name o initials
+- Available sa iba't ibang kulay — ideal pang-regalo o souvenir">
         <div class="product-thumb card-clickable">
           <span class="product-badge">Custom Print</span>
-          <img src="Hanger1.jpg" alt="Katinko with Case — Custom Name Print">
+          <img src="Hanger1.jpg" alt="Personalized Wooden Hanger">
           <span class="view-hint">View details</span>
         </div>
         <div class="product-body">
@@ -705,16 +861,17 @@
           </div>
         </div>
       </article>
+
       <article
         class="product-card"
         data-category="wallets souvenirs"
         data-images="Alcohol1.jpg, Alcohol2.jpg, Alcohol3.jpg"
         data-full-desc="• Personalized Alcohol Bottle
-• Puwedeng magpalagay ng custom name o initials
-• Available sa iba't ibang kulay — ideal pang-regalo o souvenir">
+- Puwedeng magpalagay ng custom name o initials
+- Available sa iba't ibang kulay — ideal pang-regalo o souvenir">
         <div class="product-thumb card-clickable">
           <span class="product-badge">Custom Print</span>
-          <img src="Alcohol1.jpg" alt="Katinko with Case — Custom Name Print">
+          <img src="Alcohol1.jpg" alt="Alcohol Spray Bottle With Name">
           <span class="view-hint">View details</span>
         </div>
         <div class="product-body">
@@ -726,13 +883,14 @@
           </div>
         </div>
       </article>
+
       <article
         class="product-card"
         data-category="wallets souvenirs"
         data-images="CRM1.jpg, CRM2.jpg"
         data-full-desc="• Customized Ref Magnets
-• Puwedeng magpalagay ng custom name or designs
-• Available sa iba't ibang kulay — ideal pang-regalo o souvenir">
+- Puwedeng magpalagay ng custom name or designs
+- Available sa iba't ibang kulay — ideal pang-regalo o souvenir">
         <div class="product-thumb card-clickable">
           <span class="product-badge">Custom Print</span>
           <img src="CRM1.jpg" alt="Personalized Ref Magnets">
@@ -747,13 +905,14 @@
           </div>
         </div>
       </article>
+
       <article
         class="product-card"
         data-category="wallets souvenirs"
         data-images="Button1.jpg, Button2.jpg, Button3.jpg, Button4.jpg, Button5.jpg, Button6.jpg, Button7.jpg, Button8.jpg"
         data-full-desc="• Personalized Button Pin
-• Puwedeng magpalagay ng Custom name or Design
-• Available sa iba't ibang kulay — ideal pang-regalo o souvenir">
+- Puwedeng magpalagay ng Custom name or Design
+- Available sa iba't ibang kulay — ideal pang-regalo o souvenir">
         <div class="product-thumb card-clickable">
           <span class="product-badge">Custom Print</span>
           <img src="Button1.jpg" alt="Personalized Button Pins">
@@ -768,13 +927,14 @@
           </div>
         </div>
       </article>
+
       <article
         class="product-card"
         data-category="wallets souvenirs"
         data-images="BaptismalCandle1.jpg, BaptismalCandle2.jpg"
         data-full-desc="• Personalized Baptismal Candle
-• Puwedeng magpalagay ng custom name o initials
-• Available sa iba't ibang kulay — ideal pang-regalo o souvenir">
+- Puwedeng magpalagay ng custom name o initials
+- Available sa iba't ibang kulay — ideal pang-regalo o souvenir">
         <div class="product-thumb card-clickable">
           <span class="product-badge">Custom Print</span>
           <img src="BaptismalCandle1.jpg" alt="Personalized Baptismal Candle">
@@ -807,13 +967,76 @@
             <div class="modal-price" id="modalPrice"></div>
           </div>
           <div class="modal-desc" id="modalDesc"></div>
-          <a class="modal-order-btn" href="https://www.facebook.com/profile.php?id=61558467698665" target="_blank">Order via Facebook Page</a>
+          <div class="modal-actions">
+            <button type="button" class="modal-inquiry-btn" id="modalInquiryBtn">✉️ Inquire This Item via Email</button>
+            <a class="modal-order-btn" href="https://www.facebook.com/profile.php?id=61558467698665" target="_blank">Order via Facebook Page</a>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-<footer>
+  <!-- INQUIRY MODAL -->
+  <div class="inquiry-backdrop" id="inquiryModal" role="dialog" aria-modal="true" aria-labelledby="inquiryTitle">
+    <div class="inquiry-modal">
+      <button type="button" class="inquiry-close" id="closeInquiryBtn" aria-label="Isara">&times;</button>
+      <h2 id="inquiryTitle">Product Inquiry</h2>
+      <p class="sub">Iwanan ang info at item mo—diretso itong mag-e-email sa admin ng Dreams and Pag3s.</p>
+
+      <form id="inquiryForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <input type="text" name="_gotcha" style="display:none">
+
+        <div class="inquiry-field">
+          <label for="inqName">Full Name</label>
+          <input type="text" id="inqName" name="name" required placeholder="Hal. Maria Santos">
+        </div>
+
+        <div class="inquiry-field">
+          <label for="inqEmail">Email Address (para ma-replyan ka)</label>
+          <input type="email" id="inqEmail" name="email" required placeholder="name@example.com">
+        </div>
+
+        <div class="inquiry-field">
+          <label for="inqContact">Mobile / FB Link (optional)</label>
+          <input type="text" id="inqContact" name="contact" placeholder="09xx / Messenger link">
+        </div>
+
+        <div class="inquiry-field">
+          <label for="inqProduct">Product to Inquire</label>
+          <select id="inqProduct" name="product">
+            <option value="Personalized Party Invitation">Personalized Party Invitation</option>
+            <option value="Katinko with Case (Custom Name Print)">Katinko with Case (Custom Name Print)</option>
+            <option value="Personalized Ceramic Mug (Custom Name Print)">Personalized Ceramic Mug (Custom Name Print)</option>
+            <option value="Personalized Nordic Mugs.(Custom Name Print)">Personalized Nordic Mugs.(Custom Name Print)</option>
+            <option value="3D Printed Personalized Desk Name Plate">3D Printed Personalized Desk Name Plate</option>
+            <option value="3D Printed One Color Keychain">3D Printed One Color Keychain</option>
+            <option value="Instax Mini inspired Photo Pop-up Keychain">Instax Mini inspired Photo Pop-up Keychain</option>
+            <option value="3D Nametag / Name plate for students.">3D Nametag / Name plate for students.</option>
+            <option value="Personalized Square Jewelry Box.">Personalized Square Jewelry Box.</option>
+            <option value="Personalized Wooden Hanger.">Personalized Wooden Hanger.</option>
+            <option value="Alcohol Spray Bottle With Name.">Alcohol Spray Bottle With Name.</option>
+            <option value="Personalized Ref Magnets.">Personalized Ref Magnets.</option>
+            <option value="Personalized Button Pin.">Personalized Button Pin.</option>
+            <option value="Baptismal Candle with Name">Baptismal Candle with Name</option>
+            <option value="Other / Custom Request">Other / Custom Request</option>
+          </select>
+        </div>
+
+        <div class="inquiry-field">
+          <label for="inqMessage">Quantity &amp; Customization Details</label>
+          <textarea id="inqMessage" name="message" rows="3" required placeholder="Ilagay ang qty, kulay, pangalan/text, o event date..."></textarea>
+        </div>
+
+        <button type="submit" class="inquiry-submit" id="inquirySubmitBtn">Send Inquiry</button>
+        <div class="inquiry-status" id="inquiryStatus"></div>
+        <div class="inquiry-policy-note">
+          Sa pagpapadala, sumasang-ayon ka sa aming <a href="privacy-policy.html">Privacy Policy</a>.
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
     <p>Dreams and Pag3s &bull; Custom Prints. Timeless Souvenirs. &bull; <a href="privacy-policy.html" style="color: #f3d28b; text-decoration: none; font-weight: bold;">Privacy Policy</a></p>
   </footer>
 
@@ -874,10 +1097,13 @@
     const modalTitle = document.getElementById("modalTitle");
     const modalPrice = document.getElementById("modalPrice");
     const modalDesc = document.getElementById("modalDesc");
+    const modalInquiryBtn = document.getElementById("modalInquiryBtn");
+
+    let currentModalTitle = "";
 
     function openProductModal(card) {
-      const title = card.querySelector(".product-title")?.textContent || "";
-      const price = card.querySelector(".product-price")?.textContent || "";
+      const title = card.querySelector(".product-title")?.textContent.trim() || "";
+      const price = card.querySelector(".product-price")?.textContent.trim() || "";
       const fallbackImg = card.querySelector(".product-thumb img")?.getAttribute("src") || "";
       const fullDesc = card.dataset.fullDesc || card.querySelector(".product-note")?.textContent || "";
 
@@ -886,9 +1112,10 @@
         .map((src) => src.trim())
         .filter(Boolean);
 
+      currentModalTitle = title;
       modalTitle.textContent = title;
       modalPrice.textContent = price;
-      modalDesc.textContent = fullDesc;
+      modalDesc.innerHTML = fullDesc;
 
       modalMainImg.src = imageList[0] || fallbackImg;
       modalMainImg.alt = title;
@@ -938,24 +1165,105 @@
       });
     }
 
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && productModal.classList.contains("open")) {
+    // INQUIRY MODAL LOGIC
+    const inquiryModal = document.getElementById("inquiryModal");
+    const openInquiryBtn = document.getElementById("openInquiryBtn");
+    const closeInquiryBtn = document.getElementById("closeInquiryBtn");
+    const inquiryForm = document.getElementById("inquiryForm");
+    const inquiryStatus = document.getElementById("inquiryStatus");
+    const inquirySubmitBtn = document.getElementById("inquirySubmitBtn");
+    const inqProduct = document.getElementById("inqProduct");
+
+    function openInquiryModal(selectedProduct) {
+      if (!inquiryModal) return;
+      if (selectedProduct && inqProduct) {
+        const matched = Array.from(inqProduct.options).find((opt) => opt.value === selectedProduct);
+        inqProduct.value = matched ? matched.value : "Other / Custom Request";
+      }
+      inquiryStatus.textContent = "";
+      inquiryModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeInquiryModal() {
+      if (!inquiryModal) return;
+      inquiryModal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    if (openInquiryBtn) {
+      openInquiryBtn.addEventListener("click", () => openInquiryModal(currentModalTitle || ""));
+    }
+
+    if (modalInquiryBtn) {
+      modalInquiryBtn.addEventListener("click", () => {
+        const titleToCarry = currentModalTitle;
         closeProductModal();
+        openInquiryModal(titleToCarry);
+      });
+    }
+
+    if (closeInquiryBtn) {
+      closeInquiryBtn.addEventListener("click", closeInquiryModal);
+    }
+
+    if (inquiryModal) {
+      inquiryModal.addEventListener("click", (event) => {
+        if (event.target === inquiryModal) {
+          closeInquiryModal();
+        }
+      });
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        if (inquiryModal?.classList.contains("open")) {
+          closeInquiryModal();
+        } else if (productModal?.classList.contains("open")) {
+          closeProductModal();
+        }
       }
     });
 
-    // Basahin ang ?category= at ?search= galing sa index.html
-    const urlParams = new URLSearchParams(window.location.search);
-    const initialSearch = urlParams.get("search");
-    const initialCategory = urlParams.get("category");
-
-    if (initialSearch && productSearch) {
-      productSearch.value = initialSearch;
+    if (inquiryForm) {
+      inquiryForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (inquiryForm.action.includes("YOUR_FORM_ID")) {
+          inquiryStatus.textContent = "Palitan muna ang YOUR_FORM_ID ng Formspree endpoint mo.";
+          return;
+        }
+        inquirySubmitBtn.disabled = true;
+        inquiryStatus.textContent = "Sending inquiry...";
+        try {
+          const response = await fetch(inquiryForm.action, {
+            method: "POST",
+            body: new FormData(inquiryForm),
+            headers: { Accept: "application/json" }
+          });
+          if (response.ok) {
+            inquiryStatus.textContent = "Naipadala na! I-check namin ang inquiry mo sa email.";
+            inquiryForm.reset();
+          } else {
+            inquiryStatus.textContent = "May problema sa pagpapadala. Subukan ulit o mag-message sa Facebook.";
+          }
+        } catch {
+          inquiryStatus.textContent = "Network error. Subukan ulit mamaya.";
+        } finally {
+          inquirySubmitBtn.disabled = false;
+        }
+      });
     }
 
-    if (initialCategory) {
-      setActiveCategory(initialCategory);
-    } else {
+    // APPLY URL QUERY PARAMS FROM HOMEPAGE
+    const params = new URLSearchParams(window.location.search);
+    const paramSearch = params.get("search");
+    const paramCategory = params.get("category");
+    if (paramSearch && productSearch) {
+      productSearch.value = paramSearch;
+    }
+    if (paramCategory) {
+      setActiveCategory(paramCategory);
+    } else if (paramSearch) {
       applyFilters();
     }
   </script>
