@@ -983,7 +983,7 @@
       <h2 id="inquiryTitle">Product Inquiry</h2>
       <p class="sub">Iwanan ang info at item mo—diretso itong mag-e-email sa admin ng Dreams and Pag3s.</p>
 
-      <form id="inquiryForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <form id="inquiryForm" action="1FUuSHsfkAstLOrdyrCs491kZoZ_XQ-7mkQdjBnRR7uE" method="POST">
         <input type="text" name="_gotcha" style="display:none">
 
         <div class="inquiry-field">
@@ -1225,29 +1225,25 @@
       }
     });
 
-    if (inquiryForm) {
+if (inquiryForm) {
       inquiryForm.addEventListener("submit", async (event) => {
         event.preventDefault();
-        if (inquiryForm.action.includes("YOUR_FORM_ID")) {
-          inquiryStatus.textContent = "Palitan muna ang YOUR_FORM_ID ng Formspree endpoint mo.";
+        if (inquiryForm.action.includes("YOUR_FORM_ID") || inquiryForm.action.includes("ILAGAY_DITO")) {
+          inquiryStatus.textContent = "Palitan muna ang form action ng Google Apps Script Web App URL mo.";
           return;
         }
         inquirySubmitBtn.disabled = true;
         inquiryStatus.textContent = "Sending inquiry...";
         try {
-          const response = await fetch(inquiryForm.action, {
+          await fetch(inquiryForm.action, {
             method: "POST",
-            body: new FormData(inquiryForm),
-            headers: { Accept: "application/json" }
+            mode: "no-cors",
+            body: new FormData(inquiryForm)
           });
-          if (response.ok) {
-            inquiryStatus.textContent = "Naipadala na! I-check namin ang inquiry mo sa email.";
-            inquiryForm.reset();
-          } else {
-            inquiryStatus.textContent = "May problema sa pagpapadala. Subukan ulit o mag-message sa Facebook.";
-          }
+          inquiryStatus.textContent = "Naipadala na! I-check namin ang inquiry mo at magre-reply kami sa email.";
+          inquiryForm.reset();
         } catch {
-          inquiryStatus.textContent = "Network error. Subukan ulit mamaya.";
+          inquiryStatus.textContent = "May problema sa pagpapadala. Subukan ulit o mag-message sa Facebook.";
         } finally {
           inquirySubmitBtn.disabled = false;
         }
